@@ -22,6 +22,8 @@ var PageTransitions = (function ($) {
         // support css animations
         support = Modernizr.cssanimations;
 
+    var animFallbackTimer = null;
+
     function ajaxLoader() {
         // Check for hash value in URL
         var hash = location.hash.substr(1);
@@ -33,25 +35,51 @@ var PageTransitions = (function ($) {
             ajaxLoadedContent.addClass('fadeInLeft');
         }
 
-        var href = $('#portfolio_grid figure a').each(function(){
-            href = $(this).attr('href');
-            if(hash=='portfolio' + '/' + href.substr(0,href.length-5)){
-                var toLoad =  $(this).attr('href');
+        $('#portfolio_grid figure a.ajax-page-load').each(function(){
+            var href = $(this).attr('href');
+            if(href && hash === 'portfolio/' + href.substr(0, href.length - 5)){
+                var toLoad = href;
                 showContent();
                 ajaxLoadedContent.load(toLoad);
                 return false;
-            } 
+            }
         });
         
         // Show Portfolio item
-        $('.subpages .ajax-page-load').click(function(){
-            var toLoad = $(this).attr('href');
-            window.location.hash = 'portfolio' + '/' + $(this).attr('href').substr(0,$(this).attr('href').length-5);
+        $('.subpages .ajax-page-load').off('click.ajaxload').on('click.ajaxload', function(){
+            var href = $(this).attr('href');
+            if (href) {
+                window.location.hash = 'portfolio/' + href.substr(0, href.length - 5);
+            }
             return false;
         });
     }
 
+    function findMenuLink(menu, hashOrGoto) {
+        var $menu = $(menu);
+        var $link = $();
+        if (!hashOrGoto) return $link;
+
+        if (typeof hashOrGoto === 'string' && hashOrGoto.charAt(0) === '#') {
+            $link = $menu.find('a').filter(function() {
+                return $(this).attr('href') === hashOrGoto;
+            }).first();
+        } else {
+            $link = $menu.find('a[data-goto="' + hashOrGoto + '"]').first();
+        }
+        return $link;
+    }
+
+    function setActiveNavItem(menu, $link) {
+        var $menu = $(menu);
+        if ($link && $link.length) {
+            $menu.find('li').removeClass('active');
+            $link.closest('li').addClass('active');
+        }
+    }
+
     function init(options) {
+        var menu = options.menu;
 
         // Get all the .pt-page sections.
         $('.pt-page').each( function() {
@@ -67,27 +95,38 @@ var PageTransitions = (function ($) {
             $wrapperDiv.children('.pt-page').eq(startPageIndex).addClass('pt-page-current');
         });
 
-        // Adding click event to main menu link
-        $('.pt-trigger').click(function() {
+        // Adding click event to all page triggers (navbar + in-page CTAs)
+        $('.pt-trigger').on('click', function(e) {
             var pageTrigger = $(this);
-            Animate(pageTrigger);
-            $(menu+' li').removeClass('active');
-            $(this.parentNode).addClass('active');
-            $('.pt-wrapper').animate({scrollTop:0},300);
+            var targetHash = pageTrigger.attr('href') || '';
+            var targetGoto = pageTrigger.attr('data-goto');
+            var $navMatch = findMenuLink(menu, targetHash).length
+                ? findMenuLink(menu, targetHash)
+                : findMenuLink(menu, targetGoto);
+
+            // Prevent empty hash jumps if non-anchor
+            if (targetHash && targetHash.charAt(0) === '#') {
+                // Keep URL hash in sync without double-triggering onhashchange animation
+                if (location.hash === targetHash) {
+                    e.preventDefault();
+                }
+            }
+
+            if ($navMatch.length) {
+                setActiveNavItem(menu, $navMatch);
+            }
+            Animate(pageTrigger, menu);
+            $('.pt-wrapper').stop(true).animate({scrollTop: 0}, 300);
         });
 
-        window.onhashchange = function(event) {
-            if(location.hash && location.hash !== '#' && location.hash !== '#!') {
+        window.onhashchange = function() {
+            if (location.hash && location.hash !== '#' && location.hash !== '#!') {
                 var hashId = location.hash.split('/')[0];
-                var menuLink = $(menu+' a[href*="'+hashId+'"]');
-                if (menuLink.length && menuLink['0']) {
-                    $(menu+' li').removeClass('active');
-                    var navLink = $(menuLink['0'].parentNode);
-                    navLink.addClass('active');
-
-                    Animate(menuLink);
-
-                    $('.pt-wrapper').animate({scrollTop:0},300);
+                var menuLink = findMenuLink(menu, hashId);
+                if (menuLink.length) {
+                    setActiveNavItem(menu, menuLink);
+                    Animate(menuLink, menu);
+                    $('.pt-wrapper').stop(true).animate({scrollTop: 0}, 300);
 
                     $('#page-ajax-loaded').addClass('fadeOutLeft');
                     $('#page-ajax-loaded > div').detach();
@@ -97,28 +136,46 @@ var PageTransitions = (function ($) {
             }
         };
 
-        var menu = options.menu,
-        pageStart = getActivePage();
+        var pageStart = getActivePage();
+        var initialLink = findMenuLink(menu, pageStart);
 
-        if (location.hash === "") {
-            location.hash = pageStart;
-            var menuLink = $(menu+' a[href*="'+location.hash.split('/')[0]+'"]'),
-                navLink = menuLink['0'];
-            navLink = $(navLink.parentNode);
-            navLink.addClass('active');
-        } else {
-            var menuLink = $(menu+' a[href*="'+pageStart+'"]'),
-                navLink = menuLink['0'];
-            navLink = $(navLink.parentNode);
-            navLink.addClass('active');
-            Animate(menuLink);
+        if (!initialLink.length) {
+            var fallbackHash = '#' + $('.pt-page').eq(startPageIndex).attr('data-id');
+            initialLink = findMenuLink(menu, fallbackHash);
+            if (history && history.replaceState) {
+                history.replaceState(null, '', fallbackHash);
+            } else {
+                location.hash = fallbackHash;
+            }
+        } else if (location.hash === '') {
+            if (history && history.replaceState) {
+                history.replaceState(null, '', pageStart);
+            } else {
+                location.hash = pageStart;
+            }
         }
 
+        if (initialLink.length) {
+            setActiveNavItem(menu, initialLink);
+            var startGoto = parseInt(initialLink.attr('data-goto'), 10);
+            if (!isNaN(startGoto) && startGoto - 1 !== startPageIndex) {
+                var $subpages = $('.subpages');
+                var $allPages = $subpages.children('section.pt-page');
+                var targetIdx = startGoto - 1;
+                if (targetIdx >= 0 && targetIdx < $allPages.length) {
+                    $allPages.eq(startPageIndex).attr('class', $allPages.eq(startPageIndex).data('originalClassList'));
+                    $allPages.eq(targetIdx).attr('class', $allPages.eq(targetIdx).data('originalClassList') + ' pt-page-current');
+                    $subpages.data('current', targetIdx);
+                }
+            }
+        }
 
-        $('#page').append('<div id="page-ajax-loaded" class="page-ajax-loaded animated fadeInLeft"></div>');
+        if (!$('#page-ajax-loaded').length) {
+            $('#page').append('<div id="page-ajax-loaded" class="page-ajax-loaded animated fadeInLeft"></div>');
+        }
         ajaxLoader();
 
-        $(document).on("click","#portfolio-close-button", function () {
+        $(document).on("click", "#portfolio-close-button", function () {
             $('#page-ajax-loaded').addClass('fadeOutLeft');
             $('#page-ajax-loaded > div').detach();
         });
@@ -449,97 +506,91 @@ var PageTransitions = (function ($) {
             endCurrentPage = false,
             endNextPage = false;
 
-        gotoPage = parseInt($pageTrigger.data('goto'));
+        gotoPage = parseInt($pageTrigger.data('goto'), 10);
 
-        // check if 'data-goto' value is greater than total pages inside 'pt-wrapper'
-        if (pagesCount >= gotoPage) {
-            
+        // check if 'data-goto' value is valid and within total pages inside 'subpages'
+        if (!isNaN(gotoPage) && pagesCount >= gotoPage) {
+
             tempPageIndex = currentPageIndex;
 
-            if($pageWrapper.data('isAnimating')) {
+            if ($pageWrapper.data('isAnimating')) {
                 return false;
             }
-
-            // Setting the isAnimating property to true.
-            $pageWrapper.data('isAnimating', false);
 
             // Current page to be removed.
             var $currentPage = $pages.eq(currentPageIndex);
 
-            // Checking gotoPage value and decide what to do
-            // -1 Go to next page
-            // -2 Go to previous page
-            // 0+ Go to custom page number.
             // NEXT PAGE
-            if (gotoPage == -1) {
-
-                // Incrementing page counter to diplay next page
-                if(currentPageIndex < pagesCount - 1) {
+            if (gotoPage === -1) {
+                if (currentPageIndex < pagesCount - 1) {
                     ++currentPageIndex;
-                }
-                else {
+                } else {
                     currentPageIndex = 0;
                 }
             }
-            // PREVOUS PAGE
-            else if (gotoPage == -2) {
-                if (currentPageIndex === 0){
+            // PREVIOUS PAGE
+            else if (gotoPage === -2) {
+                if (currentPageIndex === 0) {
                     currentPageIndex = pagesCount - 1;
-
-                }
-                else if(currentPageIndex <= pagesCount - 1 ) {
+                } else if (currentPageIndex <= pagesCount - 1) {
                     --currentPageIndex;
-                }
-                else {
+                } else {
                     currentPageIndex = 0;
                 }
-
             }
             // GOTO PAGE
             else {
-                currentPageIndex = gotoPage - 1 ;
+                currentPageIndex = gotoPage - 1;
             }
 
-            // Check if the current page is same as the next page then do not do the animation
-            // else reset the 'isAnimatiing' flag
-            if (tempPageIndex != currentPageIndex) {
+            if (tempPageIndex !== currentPageIndex) {
+                $pageWrapper.data('isAnimating', true);
                 $pageWrapper.data('current', currentPageIndex);
 
                 // Next page to be animated.
                 var $nextPage = $pages.eq(currentPageIndex).addClass('pt-page-current');
+                var completed = false;
+                var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-                $currentPage.addClass(outClass).on(animEndEventName, function() {
+                function finishTransition() {
+                    if (completed) return;
+                    completed = true;
+                    if (animFallbackTimer) {
+                        clearTimeout(animFallbackTimer);
+                        animFallbackTimer = null;
+                    }
                     $currentPage.off(animEndEventName);
-                    endCurrentPage = true;
-                    if(endNextPage) {
-                        onEndAnimation($pageWrapper, $nextPage, $currentPage);
-                    }
-                });
-
-                $nextPage.addClass(inClass).on(animEndEventName, function() {
                     $nextPage.off(animEndEventName);
-                    endNextPage = true;
-                    if(endCurrentPage) {
-                        onEndAnimation($pageWrapper, $nextPage, $currentPage);
-                    }
-                });
+                    onEndAnimation($pageWrapper, $nextPage, $currentPage);
+                    $(document).trigger('pt:pagechange', [currentPageIndex + 1, '#' + $nextPage.attr('data-id')]);
+                }
 
-            }
-            else {
+                if (!support || reducedMotion || !animEndEventName) {
+                    finishTransition();
+                } else {
+                    $currentPage.addClass(outClass).one(animEndEventName, function() {
+                        endCurrentPage = true;
+                        if (endNextPage) finishTransition();
+                    });
+
+                    $nextPage.addClass(inClass).one(animEndEventName, function() {
+                        endNextPage = true;
+                        if (endCurrentPage) finishTransition();
+                    });
+
+                    // Safety fallback so animation lock can never freeze navigation
+                    animFallbackTimer = setTimeout(finishTransition, 850);
+                }
+
+                $(document).trigger('pt:pagestart', [currentPageIndex + 1, '#' + $nextPage.attr('data-id')]);
+            } else {
                 $pageWrapper.data('isAnimating', false);
             }
-
+        } else {
+            if (window.console && console.warn) {
+                console.warn("Transition.js: Invalid 'data-goto' attribute configuration.");
+            }
         }
-        else {
-            alert("Transition.js : Invalid 'data-goto' attribute configuration.");
-        }
-
-        // Check if the animation is supported by browser and reset the pages.
-        if(!support) {
-            onEndAnimation($currentPage, $nextPage);
-        }
-
-        
 
     }
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="IT and Network Operations illustration">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042f2e"/>
+      <stop offset="52%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Subtle network grid lines -->
+  <g stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1.5" fill="none">
+    <line x1="150" y1="150" x2="400" y2="250"/>
+    <line x1="650" y1="140" x2="400" y2="250"/>
+    <line x1="150" y1="360" x2="400" y2="250"/>
+    <line x1="650" y1="365" x2="400" y2="250"/>
+    <line x1="400" y1="100" x2="400" y2="250"/>
+    <line x1="150" y1="150" x2="150" y2="360"/>
+    <line x1="650" y1="140" x2="650" y2="365"/>
+  </g>
+  <!-- Central Server Stack -->
+  <rect x="292" y="168" width="216" height="176" rx="18" fill="#111827" stroke="url(#accent)" stroke-width="2.5"/>
+  <rect x="314" y="192" width="172" height="36" rx="8" fill="#1e293b"/>
+  <circle cx="334" cy="210" r="5" fill="#34d399"/>
+  <circle cx="350" cy="210" r="5" fill="#22d3ee"/>
+  <rect x="372" y="206" width="96" height="8" rx="4" fill="#475569"/>
+  <rect x="314" y="238" width="172" height="36" rx="8" fill="#1e293b"/>
+  <circle cx="334" cy="256" r="5" fill="#34d399"/>
+  <circle cx="350" cy="256" r="5" fill="#34d399"/>
+  <rect x="372" y="252" width="96" height="8" rx="4" fill="#475569"/>
+  <rect x="314" y="284" width="172" height="36" rx="8" fill="#1e293b"/>
+  <circle cx="334" cy="302" r="5" fill="#fbbf24"/>
+  <circle cx="350" cy="302" r="5" fill="#34d399"/>
+  <rect x="372" y="298" width="96" height="8" rx="4" fill="#475569"/>
+  <!-- Shield / Security top node -->
+  <circle cx="400" cy="96" r="38" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+  <path d="M400 72 L420 80 V97 C420 110 411 118 400 123 C389 118 380 110 380 97 V80 Z" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="392,97 398,103 410,90" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer nodes -->
+  <g>
+    <rect x="86" y="114" width="132" height="72" rx="12" fill="#111827" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <circle cx="110" cy="142" r="7" fill="#22d3ee"/>
+    <rect x="128" y="138" width="70" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="104" y="160" width="96" height="6" rx="3" fill="#475569"/>
+  </g>
+  <g>
+    <rect x="582" y="106" width="132" height="72" rx="12" fill="#111827" stroke="#6d5ce8" stroke-opacity="0.6"/>
+    <circle cx="606" cy="134" r="7" fill="#6d5ce8"/>
+    <rect x="624" y="130" width="70" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="600" y="152" width="96" height="6" rx="3" fill="#475569"/>
+  </g>
+  <g>
+    <rect x="86" y="324" width="132" height="72" rx="12" fill="#111827" stroke="#34d399" stroke-opacity="0.5"/>
+    <circle cx="110" cy="352" r="7" fill="#34d399"/>
+    <rect x="128" y="348" width="70" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="104" y="370" width="96" height="6" rx="3" fill="#475569"/>
+  </g>
+  <g>
+    <rect x="582" y="328" width="132" height="72" rx="12" fill="#111827" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <circle cx="606" cy="356" r="7" fill="#22d3ee"/>
+    <rect x="624" y="352" width="70" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="600" y="374" width="96" height="6" rx="3" fill="#475569"/>
+  </g>
+  <!-- Uptime sparkline bar -->
+  <rect x="272" y="388" width="256" height="54" rx="12" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.14"/>
+  <polyline points="292,422 320,418 340,406 364,418 390,402 414,412 440,400 468,414 504,404" fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Label badge -->
+  <rect x="546" y="18" width="190" height="24" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="641" y="34" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.8">IT &amp; LINUX • CONCEPT</text>
+</svg>

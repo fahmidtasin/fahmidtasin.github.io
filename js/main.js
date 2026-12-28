@@ -1,210 +1,178 @@
 /*
-* Template Name: Sunshine - Responsive vCard Template
-* Author: LMPixels
-* Author URL: http://themeforest.net/user/lmpixels
-* Version: 2.2
+* Portfolio Scripts — Fahmid Shafath Tasin
+* Based on Sunshine Responsive vCard Template (LMPixels)
+* Refactored & Modernized: 2026
 */
 
 (function($) {
-"use strict";
-    
-    // Portfolio subpage filters
+    "use strict";
+
+    var mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 991px)') : null;
+
+    function isMobileViewport() {
+        return mobileQuery ? mobileQuery.matches : $(window).width() <= 991;
+    }
+
+    // Portfolio category filter (CSS Grid — rock-solid on hidden subpages & mobile)
     function portfolio_init() {
-        var portfolio_grid = $('#portfolio_grid'),
-            portfolio_filter = $('#portfolio_filters');
-            
-        if (portfolio_grid) {
+        var $grid = $('#portfolio_grid');
+        var $filters = $('#portfolio_filters');
+        var $countLabel = $('#portfolio-count');
 
-            portfolio_grid.shuffle({
-                speed: 450,
-                itemSelector: 'figure'
-            });
-
-            $('.site-main-menu, .pt-wrapper').on("click", ".pt-trigger", function (e) {
-                setTimeout(function() {
-                    portfolio_grid.shuffle('update');
-                }, 350);
-            });
-            $(window).on("hashchange resize", function() {
-                setTimeout(function() {
-                    portfolio_grid.shuffle('update');
-                }, 200);
-            });
-
-
-            portfolio_filter.on("click", ".filter", function (e) {
-                portfolio_grid.shuffle('update');
-                e.preventDefault();
-                $('#portfolio_filters .filter').parent().removeClass('active');
-                $(this).parent().addClass('active');
-                portfolio_grid.shuffle('shuffle', $(this).attr('data-group') );
-            });
-
+        if (!$grid.length || !$filters.length) {
+            return;
         }
-    }
-    // /Portfolio subpage filters
 
-    // Contact form validator
-    $(function () {
+        function applyFilter(group) {
+            var visibleCount = 0;
+            $grid.children('.project-card').each(function() {
+                var $card = $(this);
+                var groups = ($card.attr('data-groups') || '').split(/\s+/);
+                var match = (group === 'all') || groups.indexOf(group) !== -1;
 
-        $('#contact-form').validator();
+                if (match) {
+                    $card.removeClass('is-hidden');
+                    visibleCount += 1;
+                } else {
+                    $card.addClass('is-hidden');
+                }
+            });
 
-        $('#contact-form').on('submit', function (e) {
-            if (!e.isDefaultPrevented()) {
-                var url = "contact_form/contact_form.php";
-
-                $.ajax({
-                    type: "POST",
-                    url: url,
-                    data: $(this).serialize(),
-                    success: function (data)
-                    {
-                        var messageAlert = 'alert-' + data.type;
-                        var messageText = data.message;
-
-                        var alertBox = '<div class="alert ' + messageAlert + ' alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>' + messageText + '</div>';
-                        if (messageAlert && messageText) {
-                            $('#contact-form').find('.messages').html(alertBox);
-                            if (messageAlert == "alert-success") {
-                                $('#contact-form')[0].reset();
-                            }
-                        }
-                    }
-                });
-                return false;
+            if ($countLabel.length) {
+                $countLabel.text(
+                    'Showing ' + visibleCount + (visibleCount === 1 ? ' project' : ' projects')
+                );
             }
-        });
-    });
-    // /Contact form validator
+        }
 
-    // Hide Mobile menu
-    function mobileMenuHide() {
-        var windowWidth = $(window).width();
-        if (windowWidth < 1024) {
-            $('.site-nav').addClass('mobile-menu-hide');
-            $('.menu-toggle i').removeClass('fa-times').addClass('fa-bars');
+        $filters.on('click', '.filter', function(e) {
+            e.preventDefault();
+            var $btn = $(this);
+            var group = $btn.attr('data-group') || 'all';
+
+            $filters.find('li').removeClass('active');
+            $filters.find('.filter').removeClass('active').attr('aria-pressed', 'false');
+
+            $btn.addClass('active').attr('aria-pressed', 'true');
+            $btn.closest('li').addClass('active');
+
+            applyFilter(group);
+        });
+
+        applyFilter('all');
+    }
+
+    // Mobile menu helpers (synced with CSS breakpoint max-width: 991px)
+    function setMobileMenuOpen(isOpen) {
+        var $nav = $('.site-nav');
+        var $toggle = $('.menu-toggle');
+        var $icon = $toggle.find('i');
+
+        if (isOpen) {
+            $nav.removeClass('mobile-menu-hide');
+            $toggle.attr('aria-expanded', 'true');
+            $icon.removeClass('fa-bars').addClass('fa-times');
+        } else {
+            $nav.addClass('mobile-menu-hide');
+            $toggle.attr('aria-expanded', 'false');
+            $icon.removeClass('fa-times').addClass('fa-bars');
         }
     }
-    // /Hide Mobile menu
 
+    function mobileMenuHide() {
+        if (isMobileViewport()) {
+            setMobileMenuOpen(false);
+        }
+    }
 
-    $(document).ready(function(){
+    function fadeOutPreloader() {
+        var $preloader = $('.preloader');
+        if ($preloader.length && $preloader.is(':visible')) {
+            $preloader.fadeOut(350);
+        }
+    }
 
-        // Initialize Portfolio grid
-        var $portfolio_container = $(".portfolio-grid");
-
-        $portfolio_container.imagesLoaded(function () {
-            portfolio_init(this);
-        });
-
-        // Portfolio hover effect init
-        $(' #portfolio_grid > figure > a ').each( function() { $(this).hoverdir(); } );
+    $(document).ready(function() {
+        // Initialize Portfolio filter grid
+        portfolio_init();
 
         // Mobile menu toggle
         $('.menu-toggle').on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
-            $('.site-nav').toggleClass('mobile-menu-hide');
-            $(this).find('i').toggleClass('fa-bars fa-times');
+            var currentlyHidden = $('.site-nav').hasClass('mobile-menu-hide');
+            setMobileMenuOpen(currentlyHidden);
         });
 
         // Close mobile menu when tapping outside
         $(document).on('click', function(e) {
-            if ($(window).width() < 1024) {
-                if (!$(e.target).closest('.site-nav, .menu-toggle').length) {
-                    $('.site-nav').addClass('mobile-menu-hide');
-                    $('.menu-toggle i').removeClass('fa-times').addClass('fa-bars');
-                }
+            if (isMobileViewport() && !$(e.target).closest('.site-nav, .menu-toggle').length) {
+                setMobileMenuOpen(false);
             }
         });
 
-        // Testimonials Slider
-        $(".testimonials.owl-carousel").owlCarousel({
-            nav: true, // Show next/prev buttons.
-            items: 1, // The number of items you want to see on the screen.
-            loop: true, // Infinity loop. Duplicate last and first items to get loop illusion.
-            navText: false,
-            margin: 10,
+        // Close mobile menu with Escape key
+        $(document).on('keydown', function(e) {
+            if (e.key === 'Escape' && isMobileViewport() && !$('.site-nav').hasClass('mobile-menu-hide')) {
+                setMobileMenuOpen(false);
+            }
         });
 
-        // Blog grid init
-        var $container = $(".blog-masonry");
-        $container.imagesLoaded(function(){
-            $container.masonry();
+        // Hide mobile menu on nav link click
+        $('.site-main-menu').on('click', 'a', function() {
+            mobileMenuHide();
         });
 
-        $('.site-main-menu').on("click", "a", function (e) {
-            var $container = $(".blog-masonry");
-            $container.masonry();
-        });
+        // Testimonials Slider (only if present)
+        if ($('.testimonials.owl-carousel').length && $.fn.owlCarousel) {
+            $('.testimonials.owl-carousel').owlCarousel({
+                nav: true,
+                items: 1,
+                loop: true,
+                navText: false,
+                margin: 10
+            });
+        }
 
-        // Lightbox init
-        $('.lightbox').magnificPopup({
-            type: 'image',
-            removalDelay: 300,
+        // Blog grid init (only if present)
+        var $blogContainer = $('.blog-masonry');
+        if ($blogContainer.length && $.fn.masonry && $.fn.imagesLoaded) {
+            $blogContainer.imagesLoaded(function() {
+                $blogContainer.masonry();
+            });
+            $(document).on('pt:pagechange', function(e, pageNum) {
+                if (pageNum === 4) {
+                    $blogContainer.masonry();
+                }
+            });
+        }
 
-            // Class that is added to popup wrapper and background
-            // make it unique to apply your CSS animations just to this exact popup
-            mainClass: 'mfp-fade',
-            image: {
-                // options for image content type
-                titleSrc: 'title'
-            },
-
-            iframe: {
-                markup: '<div class="mfp-iframe-scaler">'+
-                        '<div class="mfp-close"></div>'+
-                        '<iframe class="mfp-iframe" frameborder="0" allowfullscreen></iframe>'+
-                        '<div class="mfp-title mfp-bottom-iframe-title"></div>'+
-                      '</div>', // HTML markup of popup, `mfp-close` will be replaced by the close button
-
-                patterns: {
-                    youtube: {
-                      index: 'youtube.com/', // String that detects type of video (in this case YouTube). Simply via url.indexOf(index).
-
-                      id: 'v=', // String that splits URL in a two parts, second part should be %id%
-                      // Or null - full URL will be returned
-                      // Or a function that should return %id%, for example:
-                      // id: function(url) { return 'parsed id'; }
-
-                      src: '//www.youtube.com/embed/%id%?autoplay=1' // URL that will be set as a source for iframe.
-                    },
-                    vimeo: {
-                      index: 'vimeo.com/',
-                      id: '/',
-                      src: '//player.vimeo.com/video/%id%?autoplay=1'
-                    },
-                    gmaps: {
-                      index: '//maps.google.',
-                      src: '%id%&output=embed'
-                    }
+        // Lightbox init (only if any .lightbox triggers exist)
+        if ($('.lightbox').length && $.fn.magnificPopup) {
+            $('.lightbox').magnificPopup({
+                type: 'image',
+                removalDelay: 300,
+                mainClass: 'mfp-fade',
+                image: {
+                    titleSrc: 'title'
                 },
-
-                srcAction: 'iframe_src', // Templating object key. First part defines CSS selector, second attribute. "iframe_src" means: find "iframe" and set attribute "src".
-            },
-
-            callbacks: {
+                callbacks: {
                     markupParse: function(template, values, item) {
-                     values.title = item.el.attr('title');
+                        values.title = item.el.attr('title');
                     }
-                },
-        });
+                }
+            });
+        }
 
-
-    });
-    
-    // Animate page loader
-    $(window).on('load', function() {
-        $(".preloader").fadeOut("slow");
+        // Safety net so preloader never hangs on slow third-party resources
+        setTimeout(fadeOutPreloader, 1200);
     });
 
-    // Mobile menu hide
+    // Fade out preloader as soon as everything loads
+    $(window).on('load', fadeOutPreloader);
+
+    // Sync menu state on resize
     $(window).on('resize', function() {
-         mobileMenuHide();
-    });
-
-    // Mobile menu hide on main menu item click
-    $('.site-main-menu').on("click", "a", function (e) {
         mobileMenuHide();
     });
 

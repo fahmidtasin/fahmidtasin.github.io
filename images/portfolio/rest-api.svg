@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="RESTful API and Database Architecture illustration">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d5ce8"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="110" cy="80" r="140" fill="#6d5ce8" opacity="0.2"/>
+  <circle cx="700" cy="420" r="150" fill="#22d3ee" opacity="0.14"/>
+  <!-- Code / API Editor Window -->
+  <rect x="64" y="66" width="444" height="368" rx="16" fill="#0b1120" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="64" y="66" width="444" height="42" rx="16" fill="#1e293b"/>
+  <rect x="64" y="92" width="444" height="16" fill="#1e293b"/>
+  <circle cx="92" cy="87" r="5" fill="#f87171"/>
+  <circle cx="110" cy="87" r="5" fill="#fbbf24"/>
+  <circle cx="128" cy="87" r="5" fill="#34d399"/>
+  <text x="158" y="91" font-family="Consolas,Menlo,monospace" font-size="12" fill="#94a3b8">api/v1/endpoints.json</text>
+  <!-- HTTP method badges -->
+  <rect x="92" y="130" width="54" height="22" rx="6" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-opacity="0.6"/>
+  <text x="119" y="145" font-family="Consolas,Menlo,monospace" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">GET</text>
+  <text x="158" y="145" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">/api/v1/records</text>
+  <rect x="92" y="164" width="54" height="22" rx="6" fill="#6d5ce8" fill-opacity="0.28" stroke="#8b5cf6" stroke-opacity="0.6"/>
+  <text x="119" y="179" font-family="Consolas,Menlo,monospace" font-size="11" font-weight="700" fill="#c4b5fd" text-anchor="middle">POST</text>
+  <text x="158" y="179" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">/api/v1/auth/token</text>
+  <!-- JSON response block -->
+  <rect x="92" y="206" width="388" height="200" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="112" y="236" font-family="Consolas,Menlo,monospace" font-size="13" fill="#94a3b8">{</text>
+  <text x="130" y="262" font-family="Consolas,Menlo,monospace" font-size="13" fill="#22d3ee">"status"</text><text x="200" y="262" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">: </text><text x="216" y="262" font-family="Consolas,Menlo,monospace" font-size="13" fill="#34d399">"success"</text><text x="292" y="262" font-family="Consolas,Menlo,monospace" font-size="13" fill="#94a3b8">,</text>
+  <text x="130" y="288" font-family="Consolas,Menlo,monospace" font-size="13" fill="#22d3ee">"auth"</text><text x="184" y="288" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">: </text><text x="200" y="288" font-family="Consolas,Menlo,monospace" font-size="13" fill="#fbbf24">"Bearer Token"</text><text x="314" y="288" font-family="Consolas,Menlo,monospace" font-size="13" fill="#94a3b8">,</text>
+  <text x="130" y="314" font-family="Consolas,Menlo,monospace" font-size="13" fill="#22d3ee">"database"</text><text x="216" y="314" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">: [</text><text x="240" y="314" font-family="Consolas,Menlo,monospace" font-size="13" fill="#c4b5fd">"MySQL"</text><text x="300" y="314" font-family="Consolas,Menlo,monospace" font-size="13" fill="#94a3b8">, </text><text x="316" y="314" font-family="Consolas,Menlo,monospace" font-size="13" fill="#c4b5fd">"MongoDB"</text><text x="394" y="314" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">],</text>
+  <text x="130" y="340" font-family="Consolas,Menlo,monospace" font-size="13" fill="#22d3ee">"cache"</text><text x="192" y="340" font-family="Consolas,Menlo,monospace" font-size="13" fill="#e2e8f0">: </text><text x="208" y="340" font-family="Consolas,Menlo,monospace" font-size="13" fill="#34d399">true</text>
+  <text x="112" y="368" font-family="Consolas,Menlo,monospace" font-size="13" fill="#94a3b8">}</text>
+  <!-- Connector arrow -->
+  <line x1="508" y1="250" x2="554" y2="250" stroke="url(#accent)" stroke-width="4" stroke-dasharray="7 6"/>
+  <!-- Database cylinder stack -->
+  <g transform="translate(558,148)">
+    <path d="M0 32 v140 c0 18 39 32 88 32 s88-14 88-32 V32" fill="#1e293b" stroke="#22d3ee" stroke-width="2.5"/>
+    <ellipse cx="88" cy="32" rx="88" ry="26" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+    <path d="M0 80 c0 16 39 28 88 28 s88-12 88-28" fill="none" stroke="#6d5ce8" stroke-width="2.5"/>
+    <path d="M0 126 c0 16 39 28 88 28 s88-12 88-28" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+    <circle cx="88" cy="32" r="7" fill="#34d399"/>
+    <text x="88" y="188" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#cbd5e1" text-anchor="middle">SQL / NoSQL</text>
+  </g>
+  <!-- Label badge -->
+  <rect x="546" y="18" width="190" height="24" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="641" y="34" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.8">BACKEND API • CONCEPT</text>
+</svg>

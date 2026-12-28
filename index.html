@@ -4,24 +4,32 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Fahmid Shafath Tasin | Software Engineer</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="Fahmid Shafath Tasin — Software Engineer specializing in PHP, Laravel, React, and IT Operations. View my portfolio, resume, and get in touch." />
-    <meta name="theme-color" content="#1c1c1c">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fahmid Shafath Tasin — Software Engineer specializing in PHP, Laravel, React, Ruby on Rails, ERP systems, and IT Operations. View portfolio, resume, and contact details." />
+    <meta name="author" content="Fahmid Shafath Tasin">
+    <meta name="theme-color" content="#6d5ce8">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Social sharing -->
     <meta property="og:title" content="Fahmid Shafath Tasin | Software Engineer">
-    <meta property="og:description" content="Software Engineer specializing in PHP, Laravel, React, and IT Operations.">
+    <meta property="og:description" content="Software Engineer specializing in PHP, Laravel, React, Ruby on Rails, ERP systems, and IT Operations.">
     <meta property="og:image" content="https://fahmidtasin.github.io/images/profile-pic.jpg">
+    <meta property="og:image:alt" content="Fahmid Shafath Tasin — Software Engineer">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fahmidtasin.github.io/">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fahmid Shafath Tasin | Software Engineer">
+    <meta name="twitter:description" content="Software Engineer specializing in PHP, Laravel, React, Ruby on Rails, ERP systems, and IT Operations.">
+    <meta name="twitter:image" content="https://fahmidtasin.github.io/images/profile-pic.jpg">
 
     <link rel="canonical" href="https://fahmidtasin.github.io/">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
-    <!-- Preconnect to speed up third-party requests -->
-    <link rel="preconnect" href="https://formspree.io">
+    <!-- Preconnect & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://formsubmit.co">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/bootstrap.css">
@@ -32,7 +40,38 @@
     <link rel="stylesheet" href="css/animate.css">
     <link rel="stylesheet" href="css/pe-icon-7-stroke.css">
     <link rel="stylesheet" href="css/font-awesome.css">
-    <link rel="stylesheet" href="css/main.css?v=2.1" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=3.0" type="text/css">
+
+    <!-- Structured Data (SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fahmid Shafath Tasin",
+        "url": "https://fahmidtasin.github.io/",
+        "image": "https://fahmidtasin.github.io/images/profile-pic.jpg",
+        "jobTitle": "Software Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Neways International Company"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "United International University"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        },
+        "email": "mailto:fahmid.dev@gmail.com",
+        "sameAs": [
+          "https://github.com/fahmidtasin",
+          "https://bd.linkedin.com/in/fahmid-shafath-tasin-27391619a",
+          "https://leetcode.com/fahmidtasin"
+        ]
+      }
+    </script>
 
     <script src="js/jquery-2.1.3.min.js"></script>
     <script src="js/modernizr.custom.js"></script>
@@ -40,7 +79,7 @@
 
   <body>
     <!-- Loading animation -->
-    <div class="preloader">
+    <div class="preloader" aria-hidden="true">
       <div class="preloader-animation">
         <div class="dot1"></div>
         <div class="dot2"></div>
@@ -49,7 +88,7 @@
     <!-- /Loading animation -->
 
     <div id="page" class="page">
-      <!-- Header -->
+      <!-- Header / Sidebar -->
       <header id="site_header" class="header">
         <div class="my-photo">
           <img src="images/profile-pic.jpg" alt="Fahmid Shafath Tasin">
@@ -58,14 +97,14 @@
 
         <div class="site-title-block">
           <h1 class="site-title">Fahmid Shafath Tasin</h1>
-          <p class="site-description">Software Engineer | IT Operations & Support</p>
+          <p class="site-description">Software Engineer | ERP &amp; IT Operations</p>
           <div class="profile-views-badge" title="Live Profile Views">
-            <i class="fa fa-eye"></i> <span id="profile-view-count">1,420</span> Views
+            <i class="fa fa-eye" aria-hidden="true"></i> <span id="profile-view-count">1,420</span> Views
           </div>
         </div>
 
-        <button type="button" class="menu-toggle mobile-visible" aria-label="Toggle navigation menu">
-          <i class="fa fa-bars"></i>
+        <button type="button" class="menu-toggle mobile-visible" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site_nav">
+          <i class="fa fa-bars" aria-hidden="true"></i>
         </button>
       </header>
       <!-- /Header -->
@@ -75,7 +114,7 @@
         <!-- Page changer wrapper -->
         <div class="pt-wrapper">
           <!-- Navigation & Social buttons -->
-          <div class="site-nav mobile-menu-hide">
+          <nav id="site_nav" class="site-nav mobile-menu-hide" aria-label="Main navigation">
             <!-- Main menu -->
             <ul id="nav" class="site-main-menu">
               <li>
@@ -88,19 +127,37 @@
                 <a class="pt-trigger" href="#portfolio" data-animation="60" data-goto="3">Portfolio</a>
               </li>
               <li>
-                <a class="pt-trigger" href="#contact" data-animation="58" data-goto="5">Contact</a>
+                <a class="pt-trigger" href="#contact" data-animation="58" data-goto="4">Contact</a>
               </li>
             </ul>
             <!-- /Main menu -->
 
             <!-- Social buttons -->
             <ul class="social-links">
-              <li><a class="tip social-button" href="https://github.com/fahmidtasin" title="Github" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"></i></a></li>
-              <li><a class="tip social-button" href="https://bd.linkedin.com/in/fahmid-shafath-tasin-27391619a" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin"></i></a></li>
+              <li>
+                <a class="tip social-button" href="https://github.com/fahmidtasin" title="GitHub" aria-label="GitHub profile" target="_blank" rel="noopener noreferrer">
+                  <i class="fa fa-github" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="tip social-button" href="https://bd.linkedin.com/in/fahmid-shafath-tasin-27391619a" title="LinkedIn" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer">
+                  <i class="fa fa-linkedin" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="tip social-button" href="https://leetcode.com/fahmidtasin" title="LeetCode" aria-label="LeetCode profile" target="_blank" rel="noopener noreferrer">
+                  <i class="fa fa-code" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="tip social-button" href="mailto:fahmid.dev@gmail.com" title="Email" aria-label="Send email to fahmid.dev@gmail.com">
+                  <i class="fa fa-envelope" aria-hidden="true"></i>
+                </a>
+              </li>
             </ul>
             <!-- /Social buttons -->
-          </div>
-          <!-- Navigation & Social buttons -->
+          </nav>
+          <!-- /Navigation & Social buttons -->
 
           <!-- Subpages -->
           <div class="subpages">
@@ -108,84 +165,110 @@
             <section class="pt-page pt-page-1" data-id="about_me">
               <div class="section-title-block">
                 <h2 class="section-title">About Me</h2>
-                <h5 class="section-description">Artist, Thinker, Creative, Dedicated</h5>
+                <h5 class="section-description">Software Engineer &bull; ERP, Web &amp; IT Systems</h5>
               </div>
 
-              <div class="row">
-                <div class="col-sm-12 col-md-12 mobile-visible subpage-block text-center">
-                  <div class="my-photo-small">
-                    <img src="images/photo_small.jpg" alt="Fahmid Shafath Tasin" loading="lazy">
-                  </div>
-                  <div class="profile-views-badge mobile-views-badge" title="Live Profile Views">
-                    <i class="fa fa-eye"></i> <span id="mobile-view-count">1,420</span> Profile Views
+              <!-- Mobile Avatar & Views Badge -->
+              <div class="mobile-visible subpage-block text-center">
+                <div class="my-photo-small">
+                  <img src="images/photo_small.jpg" alt="Fahmid Shafath Tasin" loading="lazy">
+                </div>
+                <div class="profile-views-badge mobile-views-badge" title="Live Profile Views">
+                  <i class="fa fa-eye" aria-hidden="true"></i> <span id="mobile-view-count">1,420</span> Profile Views
+                </div>
+              </div>
+
+              <!-- Hero Intro Card -->
+              <div class="hero-intro-card subpage-block fade-in-up">
+                <div class="availability-pill">
+                  <span class="status-dot" aria-hidden="true"></span> Open to Opportunities &amp; Freelance
+                </div>
+                <h3 class="hero-heading">Hi, I'm <span class="text-gradient">Fahmid Shafath Tasin</span></h3>
+                <p class="hero-lead">
+                  A Software Engineer based in Dhaka, Bangladesh, specializing in building reliable <strong>ERP &amp; web applications</strong> using <strong>PHP, Laravel, React, and Ruby on Rails</strong> — backed by hands-on experience in <strong>IT operations, Linux (RHEL), and Cisco networking</strong>.
+                </p>
+                <p class="hero-sub">
+                  I work comfortably across the stack — from backend logic, database design (<strong>MySQL, SQLite, MongoDB</strong>), and RESTful API integration to responsive interfaces, system support, and software testing.
+                </p>
+                <div class="hero-actions">
+                  <a class="button button-primary pt-trigger" href="#resume" data-animation="59" data-goto="2">
+                    View Resume &amp; Experience <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                  <a class="button" href="javascript:void(0)" onclick="openCvModal()">
+                    <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Preview CV
+                  </a>
+                  <a class="button pt-trigger" href="#contact" data-animation="58" data-goto="4">
+                    <i class="fa fa-envelope-o" aria-hidden="true"></i> Contact Me
+                  </a>
+                </div>
+              </div>
+
+              <!-- Quick Highlights Grid (factual only) -->
+              <div class="highlights-grid subpage-block">
+                <div class="highlight-card fade-in-up">
+                  <div class="highlight-icon"><i class="fa fa-briefcase" aria-hidden="true"></i></div>
+                  <div class="highlight-title">Current Role</div>
+                  <div class="highlight-meta">Software Developer<br>Neways International</div>
+                </div>
+                <div class="highlight-card fade-in-up">
+                  <div class="highlight-icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
+                  <div class="highlight-title">Education</div>
+                  <div class="highlight-meta">B.Sc. in CSE (2021)<br>United Int'l University</div>
+                </div>
+                <div class="highlight-card fade-in-up">
+                  <div class="highlight-icon"><i class="fa fa-shield" aria-hidden="true"></i></div>
+                  <div class="highlight-title">Certifications</div>
+                  <div class="highlight-meta">Red Hat RHEL (2025)<br>Cisco CCNA (2021)</div>
+                </div>
+                <div class="highlight-card fade-in-up">
+                  <div class="highlight-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></div>
+                  <div class="highlight-title">Location</div>
+                  <div class="highlight-meta">Dhaka, Bangladesh<br>On-site &amp; Remote</div>
+                </div>
+              </div>
+
+              <!-- Services block -->
+              <div class="block-title">
+                <h3>What I Do</h3>
+              </div>
+
+              <div class="services-grid subpage-block">
+                <div class="service-block fade-in-up">
+                  <div class="service-info">
+                    <img src="images/service/web_design.png" alt="Web and ERP Development" loading="lazy">
+                    <h4>Web &amp; ERP Development</h4>
+                    <p>Full-stack business applications, dashboards, and ERP modules built with PHP, Laravel, React, and Rails.</p>
                   </div>
                 </div>
-                <div class="col-sm-12 col-md-12 subpage-block text-center">
-                  <div class="general-info">
-                    <h3>Software Engineer</h3>
-                    <p>Hello!<br>
-                    I'm <b>Fahmid Shafath Tasin</b>, a dedicated Software Engineer with expertise in C, C++, Python, Java, PHP, and JavaScript (React, Laravel).<br>
-                    I specialize in delivering high-quality software solutions, ensuring timely project completion, and exceeding client expectations through commitment and problem-solving skills.</p>
-                    <p>In addition to software development, I have experience with IT operations, system support, database management (MySQL, MongoDB), API integration, and software testing, enhancing my technical versatility and adaptability.</p>
+
+                <div class="service-block fade-in-up">
+                  <div class="service-info">
+                    <img src="images/service/ecommerce.png" alt="E-Commerce and APIs" loading="lazy">
+                    <h4>E-Commerce &amp; APIs</h4>
+                    <p>Online storefronts, RESTful API integrations, and scalable SQL / NoSQL database architectures.</p>
                   </div>
                 </div>
 
-                <!-- Services block -->
-                <div class="block-title">
-                  <h3>Services</h3>
-                </div>
-
-                <div class="row">
-                  <div class="col-sm-6 col-md-3 subpage-block">
-                    <div class="service-block">
-                      <div class="service-info">
-                        <img src="images/service/web_design.png" alt="Web Development" loading="lazy">
-                        <h4>Web Development</h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-sm-6 col-md-3 subpage-block">
-                    <div class="service-block">
-                      <div class="service-info">
-                        <img src="images/service/copywrite.png" alt="Documentation" loading="lazy">
-                        <h4>Documentation</h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-sm-6 col-md-3 subpage-block">
-                    <div class="service-block">
-                      <div class="service-info">
-                        <img src="images/service/ecommerce.png" alt="E-Commerce" loading="lazy">
-                        <h4>E-Commerce</h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-sm-6 col-md-3 subpage-block">
-                    <div class="service-block">
-                      <div class="service-info">
-                        <img src="images/service/management.png" alt="Management" loading="lazy">
-                        <h4>Management & Monitoring</h4>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- End of Services block -->
-
-                <!-- Page Flow Navigation CTA -->
-                <div class="row">
-                  <div class="col-sm-12 col-md-12 text-center" style="margin-top: 25px; margin-bottom: 10px;">
-                    <a class="button pt-trigger" href="#resume" data-animation="59" data-goto="2">
-                      View Resume &amp; Experience <i class="fa fa-arrow-right" style="margin-left: 6px;"></i>
-                    </a>
+                <div class="service-block fade-in-up">
+                  <div class="service-info">
+                    <img src="images/service/copywrite.png" alt="Documentation and Workflows" loading="lazy">
+                    <h4>Documentation &amp; Workflows</h4>
+                    <p>Technical documentation, LC / billing statement workflows, and structured business reporting.</p>
                   </div>
                 </div>
 
-                <div class="mobile-page-footer">
-                  <span>&copy; <script>document.write(new Date().getFullYear())</script> Fahmid Shafath Tasin &bull; <i class="fa fa-eye"></i> <span class="footer-view-count">1,420</span> views</span>
+                <div class="service-block fade-in-up">
+                  <div class="service-info">
+                    <img src="images/service/management.png" alt="IT Operations and Monitoring" loading="lazy">
+                    <h4>IT Ops &amp; Monitoring</h4>
+                    <p>Linux (RHEL) administration, network management, system support, and security-first reliability.</p>
+                  </div>
                 </div>
+              </div>
+              <!-- End of Services block -->
+
+              <div class="mobile-page-footer">
+                <span>&copy; <span class="current-year">2026</span> Fahmid Shafath Tasin &bull; <i class="fa fa-eye" aria-hidden="true"></i> <span class="footer-view-count">1,420</span> views</span>
               </div>
             </section>
             <!-- End of About Me Subpage -->
@@ -194,173 +277,237 @@
             <section class="pt-page pt-page-2" data-id="resume">
               <div class="section-title-block">
                 <h2 class="section-title">Resume</h2>
-                <h5 class="section-description"></h5>
+                <h5 class="section-description">Experience, Education, Certifications &amp; Technical Stack</h5>
               </div>
 
               <div class="row">
-                <div class="col-sm-6 col-md-4 subpage-block">
+                <!-- Experience Column -->
+                <div class="col-sm-12 col-md-6 subpage-block">
+                  <div class="block-title">
+                    <h3>Work Experience</h3>
+                  </div>
+                  <div class="timeline">
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">JAN 2026 – Present</h5>
+                      <h4 class="event-name">Software Developer</h4>
+                      <span class="event-company">Neways International Company</span>
+                      <ul class="event-bullets">
+                        <li>ERP development and ongoing maintenance using PHP, MySQL, and modern web technologies.</li>
+                        <li>Implementing feature updates, bug fixes, and workflow enhancements supporting daily operations.</li>
+                      </ul>
+                    </div>
+
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">JAN 2024 – DEC 2025 &bull; FEB 2021 – SEP 2022</h5>
+                      <h4 class="event-name">IT Executive</h4>
+                      <span class="event-company">Famous Thread &amp; Accessories (FTA)</span>
+                      <ul class="event-bullets">
+                        <li>Provided IT support, network administration, and day-to-day system maintenance.</li>
+                        <li>Managed LC, billing, statement documentation, and banking coordination.</li>
+                        <li>Focused on security, reliability, and uninterrupted IT operations.</li>
+                      </ul>
+                    </div>
+
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">OCT 2022 – DEC 2023</h5>
+                      <h4 class="event-name">Junior Software Engineer</h4>
+                      <span class="event-company">DYMICBIT</span>
+                      <ul class="event-bullets">
+                        <li>Developed and maintained web applications using PHP (Laravel), Java, ReactJS, and Ruby on Rails.</li>
+                        <li>Maintained clean code standards, optimized performance, and delivered scalable features.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Education & Certifications Column -->
+                <div class="col-sm-12 col-md-6 subpage-block">
                   <div class="block-title">
                     <h3>Education</h3>
                   </div>
                   <div class="timeline">
-                    <div class="timeline-event te-primary">
-                      <h5 class="event-date">2020</h5>
-                      <h4 class="event-name">Computer Science And Engineering</h4>
-                      <span class="event-description">Software Engineering</span>
-                      <p>United International University</p>
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">2021</h5>
+                      <h4 class="event-name">B.Sc. in Computer Science &amp; Engineering (CSE)</h4>
+                      <span class="event-company">United International University (UIU)</span>
+                      <p>Major focus in Software Engineering</p>
                     </div>
 
-                    <div class="timeline-event te-primary">
+                    <div class="timeline-event te-primary fade-in-up">
                       <h5 class="event-date">2013</h5>
-                      <h4 class="event-name">HSC</h4>
-                      <span class="event-description">Science</span>
-                      <p>Monipur High School and College</p>
+                      <h4 class="event-name">Higher Secondary Certificate (HSC)</h4>
+                      <span class="event-company">Monipur High School and College</span>
+                      <p>Science</p>
                     </div>
 
-                    <div class="timeline-event te-primary">
+                    <div class="timeline-event te-primary fade-in-up">
                       <h5 class="event-date">2011</h5>
-                      <h4 class="event-name">SSC</h4>
-                      <span class="event-description">Science</span>
-                      <p>School Of Development Alternative (SODA)</p>
+                      <h4 class="event-name">Secondary School Certificate (SSC)</h4>
+                      <span class="event-company">School of Development Alternative (SODA)</span>
+                      <p>Science</p>
                     </div>
                   </div>
-                </div>
 
-                <div class="col-sm-6 col-md-4 subpage-block">
-                  <div class="block-title">
-                    <h3>Experience & Training</h3>
+                  <div class="block-title" style="margin-top: 28px;">
+                    <h3>Certifications &amp; Training</h3>
                   </div>
                   <div class="timeline">
-                    <div class="block-title">
-                      <h3>Experience</h3>
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">2025</h5>
+                      <h4 class="event-name">Red Hat Enterprise Linux (RHEL) System Administration</h4>
+                      <span class="event-company">Red Hat Academy</span>
                     </div>
 
-                    <div class="timeline-event te-primary">
-                      <h5 class="event-date">JAN 2026-Present</h5>
-                      <h4 class="event-name">Software Developer</h4>
-                      <span class="event-description">ERP Development & Maintenance with PHP</span>
-                      <p>Neways International Company</p>
-                    </div>
-
-                    <div class="timeline-event te-primary">
-                      <h5 class="event-date">OCT 2022-DEC 2023</h5>
-                      <h4 class="event-name">Junior Software Engineer</h4>
-                      <span class="event-description">Web Development with Ruby on Rails & PHP with Laravel Framework</span>
-                      <p>DYMICBIT</p>
-                    </div>
-
-                    <div class="timeline-event te-primary">
-                      <h5 class="event-date">FEB 2021 - SEP 2022, JAN 2024 - DEC 2025</h5>
-                      <h4 class="event-name">IT Executive</h4>
-                      <span class="event-description">Handled IT support, network administration, LC/bill/statement documentation, and banking coordination with emphasis on security and reliability.</span>
-                      <p>Famous Thread & Accessories (FTA)</p>
-                    </div>
-
-                    <div class="block-title">
-                      <h3>Training</h3>
-                    </div>
-
-                    <div class="timeline-event te-primary">
+                    <div class="timeline-event te-primary fade-in-up">
                       <h5 class="event-date">2023</h5>
-                      <h4 class="event-name">Web Design & Freelancing</h4>
-                      <span class="event-description">HTML5, CSS3, JavaScript, jQuery, PSD TO HTML</span>
-                      <p>TrendUp IT</p>
+                      <h4 class="event-name">Web Design &amp; Freelancing</h4>
+                      <span class="event-company">TrendUp IT</span>
+                      <p>HTML5, CSS3, JavaScript, jQuery, PSD to HTML</p>
                     </div>
 
-                    <div class="timeline-event te-primary">
-                      <h5 class="event-date">2022</h5>
-                      <h4 class="event-name">Web Development - PHP with Laravel Framework</h4>
-                      <span class="event-description">HTML5, CSS3, JavaScript, jQuery, Ajax, Raw PHP, SQL, Laravel Framework</span>
-                      <p>BASIS-BITM</p>
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">OCT 2022 – DEC 2022</h5>
+                      <h4 class="event-name">Web Development — PHP with Laravel Framework</h4>
+                      <span class="event-company">BASIS-BITM</span>
+                      <p>HTML5, CSS3, JavaScript, jQuery, AJAX, Raw PHP, SQL, Laravel</p>
                     </div>
 
-                    <div class="timeline-event te-primary">
-                      <h5 class="event-date">2018</h5>
-                      <h4 class="event-name">Web Development</h4>
-                      <span class="event-description">HTML, CSS, JavaScript, PHP, SQL</span>
-                      <p>US Software Ltd.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-sm-6 col-md-4 subpage-block">
-                  <div class="block-title">
-                    <h3>Design Skills</h3>
-                  </div>
-                  <div class="skills-info">
-                    <h4>Web Design</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-1"></div>
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">2021</h5>
+                      <h4 class="event-name">CCNA (Routing &amp; Switching / Cyber Security Essentials)</h4>
+                      <span class="event-company">Cisco</span>
                     </div>
 
-                    <h4>Graphic Design</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-2"></div>
-                    </div>
-
-                    <h4>Print Design</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-3"></div>
-                    </div>
-                  </div>
-
-                  <div class="block-title">
-                    <h3>Coding Skills</h3>
-                  </div>
-                  <div class="skills-info">
-                    <h4>HTML5</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-4"></div>
-                    </div>
-
-                    <h4>CSS3</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-5"></div>
-                    </div>
-
-                    <h4>jQuery</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-10"></div>
-                    </div>
-
-                    <h4>JavaScript</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-10"></div>
-                    </div>
-
-                    <h4>Wordpress</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-7"></div>
-                    </div>
-
-                    <h4>PHP</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-8"></div>
-                    </div>
-
-                    <h4>LARAVEL</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-10"></div>
-                    </div>
-
-                    <h4>Ruby on Rails</h4>
-                    <div class="skill-container">
-                      <div class="skill-percentage skill-10"></div>
+                    <div class="timeline-event te-primary fade-in-up">
+                      <h5 class="event-date">AUG 2018 – OCT 2018</h5>
+                      <h4 class="event-name">Web Development (PHP)</h4>
+                      <span class="event-company">US Software Ltd.</span>
+                      <p>HTML, CSS, JavaScript, PHP, SQL</p>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="row">
-                <div class="col-sm-12 col-md-12 text-center" style="margin-top: 15px; margin-bottom: 20px;">
-                  <div class="download-cv-block" style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
-                    <a class="button" href="javascript:void(0)" onclick="openCvModal()"><i class="fa fa-file-pdf-o" style="margin-right: 6px;"></i> View Full Resume</a>
-                    <a class="button pt-trigger" href="#portfolio" data-animation="60" data-goto="3">Explore Portfolio <i class="fa fa-arrow-right" style="margin-left: 6px;"></i></a>
+
+              <!-- Technical Skills Section -->
+              <div class="row skills-row">
+                <div class="col-sm-12 col-md-7 subpage-block">
+                  <div class="block-title">
+                    <h3>Technical Stack</h3>
+                  </div>
+                  <div class="skill-groups fade-in-up">
+                    <div class="skill-group">
+                      <h5>Languages</h5>
+                      <div class="skill-tags">
+                        <span>PHP</span>
+                        <span>JavaScript</span>
+                        <span>Java</span>
+                        <span>Python</span>
+                        <span>C</span>
+                        <span>C++</span>
+                      </div>
+                    </div>
+                    <div class="skill-group">
+                      <h5>Web &amp; Mobile</h5>
+                      <div class="skill-tags">
+                        <span>Laravel</span>
+                        <span>React</span>
+                        <span>Ruby on Rails</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Bootstrap</span>
+                        <span>jQuery</span>
+                        <span>AJAX</span>
+                        <span>Android (Java)</span>
+                        <span>WordPress</span>
+                      </div>
+                    </div>
+                    <div class="skill-group">
+                      <h5>Databases</h5>
+                      <div class="skill-tags">
+                        <span>MySQL</span>
+                        <span>SQLite</span>
+                        <span>MongoDB</span>
+                      </div>
+                    </div>
+                    <div class="skill-group">
+                      <h5>Tools, Cloud &amp; Systems</h5>
+                      <div class="skill-tags">
+                        <span>Git</span>
+                        <span>Composer</span>
+                        <span>Postman</span>
+                        <span>REST APIs</span>
+                        <span>RHEL / Linux</span>
+                        <span>CCNA Networking</span>
+                        <span>Software Testing</span>
+                      </div>
+                    </div>
+                    <div class="skill-group">
+                      <h5>Design &amp; Productivity</h5>
+                      <div class="skill-tags">
+                        <span>Figma</span>
+                        <span>Photoshop</span>
+                        <span>Illustrator</span>
+                        <span>MS Office Suite</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="mobile-page-footer">
-                  <span>&copy; <script>document.write(new Date().getFullYear())</script> Fahmid Shafath Tasin &bull; <i class="fa fa-eye"></i> <span class="footer-view-count">1,420</span> views</span>
+                <div class="col-sm-12 col-md-5 subpage-block">
+                  <div class="block-title">
+                    <h3>Core Proficiency</h3>
+                  </div>
+                  <div class="skills-info fade-in-up">
+                    <div class="skill-label"><span>PHP &amp; ERP Development</span><span>85%</span></div>
+                    <div class="skill-container">
+                      <div class="skill-percentage skill-bar-85"></div>
+                    </div>
+
+                    <div class="skill-label"><span>HTML5, CSS3 &amp; Bootstrap</span><span>90%</span></div>
+                    <div class="skill-container">
+                      <div class="skill-percentage skill-bar-90"></div>
+                    </div>
+
+                    <div class="skill-label"><span>Laravel &amp; Ruby on Rails</span><span>80%</span></div>
+                    <div class="skill-container">
+                      <div class="skill-percentage skill-bar-80"></div>
+                    </div>
+
+                    <div class="skill-label"><span>JavaScript, jQuery &amp; React</span><span>80%</span></div>
+                    <div class="skill-container">
+                      <div class="skill-percentage skill-bar-80"></div>
+                    </div>
+
+                    <div class="skill-label"><span>MySQL, SQLite &amp; MongoDB</span><span>78%</span></div>
+                    <div class="skill-container">
+                      <div class="skill-percentage skill-bar-78"></div>
+                    </div>
+
+                    <div class="skill-label"><span>Networking (CCNA) &amp; Linux</span><span>80%</span></div>
+                    <div class="skill-container">
+                      <div class="skill-percentage skill-bar-80"></div>
+                    </div>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Resume Actions -->
+              <div class="section-cta-row">
+                <div class="download-cv-block fade-in-up">
+                  <a class="button button-primary" href="javascript:void(0)" onclick="openCvModal()">
+                    <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Preview Full CV
+                  </a>
+                  <a class="button" href="CV/Fahmid_Shafath_Tasin_CV.pdf" download>
+                    <i class="fa fa-download" aria-hidden="true"></i> Download PDF
+                  </a>
+                  <a class="button pt-trigger" href="#portfolio" data-animation="60" data-goto="3">
+                    Explore Portfolio <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="mobile-page-footer">
+                <span>&copy; <span class="current-year">2026</span> Fahmid Shafath Tasin &bull; <i class="fa fa-eye" aria-hidden="true"></i> <span class="footer-view-count">1,420</span> views</span>
               </div>
             </section>
             <!-- End Resume Subpage -->
@@ -369,353 +516,259 @@
             <section class="pt-page pt-page-3" data-id="portfolio">
               <div class="section-title-block">
                 <h2 class="section-title">Portfolio</h2>
-                <h5 class="section-description">My Best Works</h5>
+                <h5 class="section-description">Selected Work Areas &amp; Project Highlights</h5>
               </div>
 
               <div class="portfolio-content">
-                <ul id="portfolio_filters" class="portfolio-filters">
-                  <li class="active">
-                    <a class="filter btn btn-sm btn-link active" data-group="all">All</a>
-                  </li>
-                  <li>
-                    <a class="filter btn btn-sm btn-link" data-group="web">Web & Full-Stack</a>
-                  </li>
-                  <li>
-                    <a class="filter btn btn-sm btn-link" data-group="backend">ERP & Backend</a>
-                  </li>
-                  <li>
-                    <a class="filter btn btn-sm btn-link" data-group="it">IT Operations</a>
-                  </li>
-                </ul>
+                <p class="portfolio-intro-note">
+                  A curated overview of systems and domains I have worked on. Thumbnails are representative concept previews to protect employer and client confidentiality.
+                </p>
 
-                <div id="portfolio_grid" class="portfolio-grid portfolio-masonry masonry-grid-3">
-                  <figure class="item" data-groups='["all", "backend"]'>
-                    <a class="lightbox" href="images/portfolio/1.jpg" title="Enterprise ERP Management System — Developed & maintained ERP modules with PHP, MySQL, and automated reporting.">
-                      <img src="images/portfolio/1.jpg" alt="Enterprise ERP Management System" loading="lazy">
-                      <div>
-                        <h5 class="name">Enterprise ERP System</h5>
-                        <small>PHP &bull; MySQL &bull; ERP</small>
-                        <i class="fa fa-database"></i>
-                      </div>
-                    </a>
-                  </figure>
+                <div class="portfolio-toolbar">
+                  <ul id="portfolio_filters" class="portfolio-filters" role="group" aria-label="Filter projects by category">
+                    <li class="active">
+                      <button type="button" class="filter active" data-group="all" aria-pressed="true">All</button>
+                    </li>
+                    <li>
+                      <button type="button" class="filter" data-group="web" aria-pressed="false">Web &amp; Full-Stack</button>
+                    </li>
+                    <li>
+                      <button type="button" class="filter" data-group="backend" aria-pressed="false">ERP &amp; Backend</button>
+                    </li>
+                    <li>
+                      <button type="button" class="filter" data-group="it" aria-pressed="false">IT Operations</button>
+                    </li>
+                  </ul>
+                  <span id="portfolio-count" class="portfolio-count" aria-live="polite">Showing 6 projects</span>
+                </div>
 
-                  <figure class="item" data-groups='["all", "web"]'>
-                    <a class="lightbox" href="images/portfolio/2.jpg" title="E-Commerce Web Platform — Modern online shopping portal with cart, product catalog, and secure checkout.">
-                      <img src="images/portfolio/2.jpg" alt="E-Commerce Web Platform" loading="lazy">
-                      <div>
-                        <h5 class="name">E-Commerce Platform</h5>
-                        <small>Laravel &bull; React &bull; MySQL</small>
-                        <i class="fa fa-shopping-cart"></i>
+                <div id="portfolio_grid" class="portfolio-grid">
+                  <!-- Project 1 -->
+                  <article class="project-card" data-groups="all backend" data-project-id="erp" tabindex="0" role="button" aria-label="View details for Enterprise ERP System">
+                    <div class="project-thumb">
+                      <img src="images/portfolio/erp-system.svg" alt="Enterprise ERP System concept preview" loading="lazy">
+                      <span class="project-badge">ERP &amp; Backend</span>
+                    </div>
+                    <div class="project-body">
+                      <h4 class="project-title">Enterprise ERP System</h4>
+                      <p class="project-desc">Developing and maintaining business ERP modules, backend workflows, and automated operational reporting.</p>
+                      <div class="project-tags">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
                       </div>
-                    </a>
-                  </figure>
+                      <span class="project-link-cue">View details <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                  </article>
 
-                  <figure class="item" data-groups='["all", "web"]'>
-                    <a class="lightbox" href="images/portfolio/3.jpg" title="Corporate Portal & Web App — Full-stack web application with responsive UI, role-based auth, and API integrations.">
-                      <img src="images/portfolio/3.jpg" alt="Corporate Portal & Web App" loading="lazy">
-                      <div>
-                        <h5 class="name">Corporate Web Portal</h5>
-                        <small>Ruby on Rails &bull; PHP</small>
-                        <i class="fa fa-laptop"></i>
+                  <!-- Project 2 -->
+                  <article class="project-card" data-groups="all web" data-project-id="ecommerce" tabindex="0" role="button" aria-label="View details for E-Commerce Web Platform">
+                    <div class="project-thumb">
+                      <img src="images/portfolio/ecommerce-platform.svg" alt="E-Commerce Web Platform concept preview" loading="lazy">
+                      <span class="project-badge">Web &amp; Full-Stack</span>
+                    </div>
+                    <div class="project-body">
+                      <h4 class="project-title">E-Commerce Web Platform</h4>
+                      <p class="project-desc">Modern online shopping architecture featuring product catalog management, cart workflows, and checkout flows.</p>
+                      <div class="project-tags">
+                        <span>Laravel</span>
+                        <span>React</span>
+                        <span>MySQL</span>
                       </div>
-                    </a>
-                  </figure>
+                      <span class="project-link-cue">View details <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                  </article>
 
-                  <figure class="item" data-groups='["all", "it"]'>
-                    <a class="lightbox" href="images/portfolio/4.jpg" title="Network & IT Infrastructure — Network administration, system monitoring, backups, and security management.">
-                      <img src="images/portfolio/4.jpg" alt="Network & IT Infrastructure" loading="lazy">
-                      <div>
-                        <h5 class="name">IT & Network Operations</h5>
-                        <small>IT Support &bull; Network &bull; Security</small>
-                        <i class="fa fa-server"></i>
+                  <!-- Project 3 -->
+                  <article class="project-card" data-groups="all web" data-project-id="portal" tabindex="0" role="button" aria-label="View details for Corporate Web Portal">
+                    <div class="project-thumb">
+                      <img src="images/portfolio/corporate-portal.svg" alt="Corporate Web Portal concept preview" loading="lazy">
+                      <span class="project-badge">Web &amp; Full-Stack</span>
+                    </div>
+                    <div class="project-body">
+                      <h4 class="project-title">Corporate Web Portal</h4>
+                      <p class="project-desc">Responsive full-stack web applications with role-based access control, clean UI, and third-party API integration.</p>
+                      <div class="project-tags">
+                        <span>Ruby on Rails</span>
+                        <span>PHP</span>
+                        <span>Bootstrap</span>
                       </div>
-                    </a>
-                  </figure>
+                      <span class="project-link-cue">View details <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                  </article>
 
-                  <figure class="item" data-groups='["all", "backend"]'>
-                    <a class="lightbox" href="images/portfolio/5.jpg" title="RESTful API & Database Architecture — Scalable backend endpoints with token authentication, caching, and SQL/NoSQL databases.">
-                      <img src="images/portfolio/5.jpg" alt="RESTful API Architecture" loading="lazy">
-                      <div>
-                        <h5 class="name">RESTful API Services</h5>
-                        <small>PHP &bull; REST API &bull; MongoDB</small>
-                        <i class="fa fa-code"></i>
+                  <!-- Project 4 -->
+                  <article class="project-card" data-groups="all it" data-project-id="it-ops" tabindex="0" role="button" aria-label="View details for IT and Network Operations">
+                    <div class="project-thumb">
+                      <img src="images/portfolio/it-infrastructure.svg" alt="IT and Network Operations concept preview" loading="lazy">
+                      <span class="project-badge">IT Operations</span>
+                    </div>
+                    <div class="project-body">
+                      <h4 class="project-title">IT &amp; Network Operations</h4>
+                      <p class="project-desc">Office network administration, Linux (RHEL) system maintenance, backups, troubleshooting, and security hygiene.</p>
+                      <div class="project-tags">
+                        <span>CCNA</span>
+                        <span>RHEL / Linux</span>
+                        <span>Security</span>
                       </div>
-                    </a>
-                  </figure>
+                      <span class="project-link-cue">View details <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                  </article>
 
-                  <figure class="item" data-groups='["all", "it", "web"]'>
-                    <a class="lightbox" href="images/portfolio/6.jpg" title="Document & Workflow Portal — Internal management tool for LC, billing statements, and statements tracking.">
-                      <img src="images/portfolio/6.jpg" alt="Document & Workflow Portal" loading="lazy">
-                      <div>
-                        <h5 class="name">Documentation Portal</h5>
-                        <small>JavaScript &bull; Bootstrap &bull; PHP</small>
-                        <i class="fa fa-file-text-o"></i>
+                  <!-- Project 5 -->
+                  <article class="project-card" data-groups="all backend" data-project-id="api" tabindex="0" role="button" aria-label="View details for RESTful API Services">
+                    <div class="project-thumb">
+                      <img src="images/portfolio/rest-api.svg" alt="RESTful API and Database Architecture concept preview" loading="lazy">
+                      <span class="project-badge">ERP &amp; Backend</span>
+                    </div>
+                    <div class="project-body">
+                      <h4 class="project-title">RESTful API &amp; Data Services</h4>
+                      <p class="project-desc">Structured backend endpoints supporting token-based authentication, clean validation, and SQL/NoSQL data stores.</p>
+                      <div class="project-tags">
+                        <span>REST API</span>
+                        <span>MySQL</span>
+                        <span>MongoDB</span>
                       </div>
-                    </a>
-                  </figure>
+                      <span class="project-link-cue">View details <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                  </article>
+
+                  <!-- Project 6 -->
+                  <article class="project-card" data-groups="all it web" data-project-id="docs" tabindex="0" role="button" aria-label="View details for Documentation and Workflow Portal">
+                    <div class="project-thumb">
+                      <img src="images/portfolio/documentation-portal.svg" alt="Documentation and Workflow Portal concept preview" loading="lazy">
+                      <span class="project-badge">IT &amp; Web</span>
+                    </div>
+                    <div class="project-body">
+                      <h4 class="project-title">Documentation &amp; Workflow</h4>
+                      <p class="project-desc">Structured workflows for LC, billing statements, and banking coordination with traceable status records.</p>
+                      <div class="project-tags">
+                        <span>PHP</span>
+                        <span>JavaScript</span>
+                        <span>Workflows</span>
+                      </div>
+                      <span class="project-link-cue">View details <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                  </article>
                 </div>
 
                 <!-- Page Flow Navigation CTA -->
-                <div class="row">
-                  <div class="col-sm-12 col-md-12 text-center" style="margin-top: 30px; margin-bottom: 20px;">
-                    <a class="button pt-trigger" href="#contact" data-animation="58" data-goto="5">
-                      Let's Connect &mdash; Contact Me <i class="fa fa-envelope-o" style="margin-left: 6px;"></i>
-                    </a>
-                  </div>
+                <div class="section-cta-row">
+                  <a class="button button-primary pt-trigger" href="#contact" data-animation="58" data-goto="4">
+                    Let's Connect &mdash; Contact Me <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                  </a>
                 </div>
 
                 <div class="mobile-page-footer">
-                  <span>&copy; <script>document.write(new Date().getFullYear())</script> Fahmid Shafath Tasin &bull; <i class="fa fa-eye"></i> <span class="footer-view-count">1,420</span> views</span>
+                  <span>&copy; <span class="current-year">2026</span> Fahmid Shafath Tasin &bull; <i class="fa fa-eye" aria-hidden="true"></i> <span class="footer-view-count">1,420</span> views</span>
                 </div>
               </div>
             </section>
             <!-- /Portfolio Subpage -->
 
-            <!-- Blog Subpage -->
-            <section class="pt-page pt-page-4" data-id="blog">
-              <div class="section-title-block">
-                <h2 class="section-title">Blog</h2>
-                <h5 class="section-description">My Diary</h5>
-              </div>
-              <div class="blog-masonry">
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_1.jpg" alt="blog-post-1" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">6</span><span class="month">Dec</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">Travel</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">Bootstrap is the Most Popular Framework</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_2.jpg" alt="blog-post-2" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">3</span><span class="month">Nov</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">jQuery</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">One Framework, Every Device</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_3.jpg" alt="blog-post-3" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">12</span><span class="month">Oct</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">Sport</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">Designed for Everyone, Everywhere</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_4.jpg" alt="blog-post-4" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">18</span><span class="month">Aug</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">CSS</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">An Introduction To PostCSS</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_5.jpg" alt="blog-post-5" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">2</span><span class="month">Jul</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">CSS3</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">Original and Innovative Web Layouts</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_6.jpg" alt="blog-post-6" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">8</span><span class="month">May</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">HTML5</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">Creative and Innovative Navigation Designs</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_7.jpg" alt="blog-post-7" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">7</span><span class="month">Apr</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">Design</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">Navigation for Mega-Sites</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="item">
-                  <div class="blog-card">
-                    <div class="media-block">
-                      <a href="blog-post-1.html">
-                        <img class="post-image img-responsive" src="images/blog/blog_post_8.jpg" alt="blog-post-8" loading="lazy" />
-                        <div class="mask"></div>
-                        <div class="post-date"><span class="day">21</span><span class="month">Mar</span></div>
-                      </a>
-                    </div>
-                    <div class="post-info">
-                      <ul class="category">
-                        <li><a href="#">CSS3</a></li>
-                      </ul>
-                      <a href="blog-post-1.html"><h4 class="blog-item-title">Front-End Challenge Accepted: CSS 3D Cube</h4></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mobile-page-footer">
-                  <span>&copy; <script>document.write(new Date().getFullYear())</script> Fahmid Shafath Tasin &bull; <i class="fa fa-eye"></i> <span class="footer-view-count">1,420</span> views</span>
-                </div>
-              </div>
-            </section>
-            <!-- End Blog Subpage -->
-
             <!-- Contact Subpage -->
-            <section class="pt-page pt-page-5" data-id="contact">
+            <section class="pt-page pt-page-4" data-id="contact">
               <div class="section-title-block">
                 <h2 class="section-title">Contact</h2>
                 <h5 class="section-description">Get in Touch</h5>
               </div>
 
               <div class="row">
-                <div class="col-sm-6 col-md-6 subpage-block">
+                <div class="col-sm-6 col-md-5 subpage-block">
                   <div class="block-title">
-                    <h3>Get in Touch</h3>
+                    <h3>Contact Information</h3>
                   </div>
-                  <div class="contact-info-block">
+
+                  <div class="contact-info-block fade-in-up">
                     <div class="ci-icon">
-                      <i class="pe-7s-icon pe-7s-map-marker"></i>
+                      <i class="pe-7s-icon pe-7s-map-marker" aria-hidden="true"></i>
                     </div>
                     <div class="ci-text">
+                      <small class="ci-label">Location</small>
                       <h5>Dhaka, Bangladesh</h5>
                     </div>
                   </div>
-                  <div class="contact-info-block">
+
+                  <div class="contact-info-block fade-in-up">
                     <div class="ci-icon">
-                      <i class="pe-7s-icon pe-7s-mail"></i>
+                      <i class="pe-7s-icon pe-7s-mail" aria-hidden="true"></i>
                     </div>
                     <div class="ci-text">
-                      <h5>
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=fahmid.dev@gmail.com" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                      <small class="ci-label">Email</small>
+                      <h5 class="ci-email-row">
+                        <a href="mailto:fahmid.dev@gmail.com" style="text-decoration: none; color: inherit;">
                           fahmid.dev@gmail.com
                         </a>
+                        <button type="button" class="copy-chip" id="copyEmailBtn" aria-label="Copy email address">
+                          <i class="fa fa-clone" aria-hidden="true"></i> <span>Copy</span>
+                        </button>
                       </h5>
                     </div>
                   </div>
-                  <div class="contact-info-block">
+
+                  <div class="contact-info-block fade-in-up">
                     <div class="ci-icon">
-                      <i class="pe-7s-icon pe-7s-call"></i>
+                      <i class="pe-7s-icon pe-7s-call" aria-hidden="true"></i>
                     </div>
                     <div class="ci-text">
-                      <h5><a href="tel:+8801681161036" style="text-decoration: none; color: inherit;">+8801681161036</a></h5>
+                      <small class="ci-label">Phone</small>
+                      <h5><a href="tel:+8801681161036" style="text-decoration: none; color: inherit;">+880 1681-161036</a></h5>
                     </div>
                   </div>
-                  <div class="contact-info-block">
+
+                  <div class="contact-info-block fade-in-up">
                     <div class="ci-icon">
-                      <i class="pe-7s-icon pe-7s-check"></i>
+                      <i class="pe-7s-icon pe-7s-check" aria-hidden="true"></i>
                     </div>
                     <div class="ci-text">
-                      <h5>Freelance Available</h5>
+                      <small class="ci-label">Availability</small>
+                      <h5>Freelance &amp; Full-Time Opportunities</h5>
                     </div>
                   </div>
-                  <div class="contact-info-block">
-                    <div class="ci-icon">
-                      <i class="pe-7s-icon pe-7s-check"></i>
-                    </div>
-                    <div class="ci-text">
-                      <h5>Open to Opportunities</h5>
-                    </div>
+
+                  <div class="contact-social-strip fade-in-up">
+                    <a href="https://github.com/fahmidtasin" target="_blank" rel="noopener noreferrer" class="social-pill">
+                      <i class="fa fa-github" aria-hidden="true"></i> GitHub
+                    </a>
+                    <a href="https://bd.linkedin.com/in/fahmid-shafath-tasin-27391619a" target="_blank" rel="noopener noreferrer" class="social-pill">
+                      <i class="fa fa-linkedin" aria-hidden="true"></i> LinkedIn
+                    </a>
+                    <a href="https://leetcode.com/fahmidtasin" target="_blank" rel="noopener noreferrer" class="social-pill">
+                      <i class="fa fa-code" aria-hidden="true"></i> LeetCode
+                    </a>
                   </div>
                 </div>
 
                 <!-- Form Part Start -->
-                <div class="col-sm-6 col-md-6 subpage-block">
+                <div class="col-sm-6 col-md-7 subpage-block">
                   <div class="block-title">
-                    <h3>Contact Form</h3>
+                    <h3>Send a Message</h3>
                   </div>
-                  <form id="contact-form" onsubmit="sendEmail(event)">
-                    <div class="messages"></div>
+                  <form id="contact-form" class="contact-form-card fade-in-up" onsubmit="sendEmail(event)" novalidate>
+                    <div class="messages" id="contact-messages" role="alert" aria-live="polite"></div>
                     <div class="controls">
                       <div class="form-group">
-                        <input id="form_name" type="text" name="name" class="form-control" placeholder="Your Full Name" required data-error="Name is required.">
+                        <label for="form_name" class="sr-only">Your Full Name</label>
+                        <input id="form_name" type="text" name="name" class="form-control" placeholder="Your Full Name" autocomplete="name" required>
                         <div class="form-control-border"></div>
-                        <i class="form-control-icon fa fa-user"></i>
-                        <div class="help-block with-errors"></div>
+                        <i class="form-control-icon fa fa-user" aria-hidden="true"></i>
                       </div>
                       <div class="form-group">
-                        <input id="form_email" type="email" name="email" class="form-control" placeholder="Your Email Address" required data-error="Valid email is required.">
+                        <label for="form_email" class="sr-only">Your Email Address</label>
+                        <input id="form_email" type="email" name="email" class="form-control" placeholder="Your Email Address" autocomplete="email" required>
                         <div class="form-control-border"></div>
-                        <i class="form-control-icon fa fa-envelope"></i>
-                        <div class="help-block with-errors"></div>
+                        <i class="form-control-icon fa fa-envelope" aria-hidden="true"></i>
                       </div>
                       <div class="form-group">
-                        <textarea id="form_message" name="message" class="form-control" placeholder="Message for me" rows="4" required data-error="Please, leave me a message."></textarea>
+                        <label for="form_message" class="sr-only">Message</label>
+                        <textarea id="form_message" name="message" class="form-control" placeholder="Tell me about your project or opportunity..." rows="5" required></textarea>
                         <div class="form-control-border"></div>
-                        <i class="form-control-icon fa fa-comment"></i>
-                        <div class="help-block with-errors"></div>
+                        <i class="form-control-icon fa fa-comment" aria-hidden="true"></i>
                       </div>
 
-                      <input type="submit" class="button btn-send" value="Send message">
+                      <button type="submit" id="contact-submit-btn" class="button button-primary btn-send">
+                        <i class="fa fa-paper-plane" aria-hidden="true"></i> <span>Send Message</span>
+                      </button>
                     </div>
                   </form>
                 </div>
@@ -723,75 +776,111 @@
               </div>
 
               <div class="mobile-page-footer">
-                <span>&copy; <script>document.write(new Date().getFullYear())</script> Fahmid Shafath Tasin &bull; <i class="fa fa-eye"></i> <span class="footer-view-count">1,420</span> views</span>
+                <span>&copy; <span class="current-year">2026</span> Fahmid Shafath Tasin &bull; <i class="fa fa-eye" aria-hidden="true"></i> <span class="footer-view-count">1,420</span> views</span>
               </div>
             </section>
             <!-- End Contact Subpage -->
-
           </div>
         </div>
         <!-- /Page changer wrapper -->
       </div>
       <!-- /Main Content -->
 
-      <!-- Footer -->
+      <!-- Desktop Footer -->
       <footer class="site-footer">
-        <span>&copy; <script>document.write(new Date().getFullYear())</script> Fahmid Shafath Tasin. All rights reserved.</span>
-        <span class="footer-views"><i class="fa fa-eye"></i> <span id="footer-view-count">1,420</span> views</span>
+        <span>&copy; <span class="current-year">2026</span> Fahmid Shafath Tasin. All rights reserved.</span>
+        <span class="footer-views"><i class="fa fa-eye" aria-hidden="true"></i> <span id="footer-view-count">1,420</span> views</span>
       </footer>
       <!-- /Footer -->
     </div>
 
     <script src="js/bootstrap.min.js"></script>
-    <script src="js/page-transition.js?v=2.1"></script>
+    <script src="js/page-transition.js?v=3.0"></script>
     <script src="js/imagesloaded.pkgd.min.js"></script>
-    <script src="js/validator.js"></script>
-    <script src="js/jquery.shuffle.min.js"></script>
     <script src="js/masonry.pkgd.min.js"></script>
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/jquery.hoverdir.js"></script>
-    <script src="js/main.js?v=2.1"></script>
+    <script src="js/main.js?v=3.0"></script>
+
+    <!-- Project Details Modal -->
+    <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true">
+      <div class="modal-box modal-box-project">
+        <button type="button" class="modal-close" onclick="closeModal('project-modal')" aria-label="Close project details">&times;</button>
+        <div id="project-modal-content"></div>
+      </div>
+    </div>
+    <!-- /Project Details Modal -->
 
     <!-- CV Preview Modal -->
-    <div class="modal-overlay" id="cv-modal" aria-hidden="true">
+    <div class="modal-overlay" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" aria-hidden="true">
       <div class="modal-box modal-box-lg">
-        <button type="button" class="modal-close" onclick="closeModal('cv-modal')" aria-label="Close">&times;</button>
-        <h3 class="modal-title">Fahmid Shafath Tasin — Resume</h3>
+        <button type="button" class="modal-close" onclick="closeModal('cv-modal')" aria-label="Close resume preview">&times;</button>
+        <h3 class="modal-title" id="cv-modal-title">Fahmid Shafath Tasin — Resume</h3>
+        <p class="mobile-cv-hint">On mobile browsers, tap <strong>Open in New Tab</strong> or <strong>Download PDF</strong> for the smoothest viewing experience.</p>
         <div class="modal-body">
           <iframe id="cv-frame" class="cv-frame" title="Resume PDF preview"></iframe>
         </div>
-        <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-          <a class="button" href="CV/Fahmid_Shafath_Tasin_CV.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-external-link"></i> Open in New Tab</a>
-          <a class="button" href="CV/Fahmid_Shafath_Tasin_CV.pdf" download><i class="fa fa-download"></i> Download PDF</a>
+        <div class="modal-actions">
+          <a class="button" href="CV/Fahmid_Shafath_Tasin_CV.pdf" target="_blank" rel="noopener noreferrer">
+            <i class="fa fa-external-link" aria-hidden="true"></i> Open in New Tab
+          </a>
+          <a class="button button-primary" href="CV/Fahmid_Shafath_Tasin_CV.pdf" download>
+            <i class="fa fa-download" aria-hidden="true"></i> Download PDF
+          </a>
         </div>
       </div>
     </div>
     <!-- /CV Preview Modal -->
 
     <!-- Contact Result Modal -->
-    <div class="modal-overlay" id="contact-modal" aria-hidden="true">
+    <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-label="Contact submission status" aria-hidden="true">
       <div class="modal-box">
-        <button type="button" class="modal-close" onclick="closeModal('contact-modal')" aria-label="Close">&times;</button>
+        <button type="button" class="modal-close" onclick="closeModal('contact-modal')" aria-label="Close status dialog">&times;</button>
         <div id="contact-modal-content"></div>
       </div>
     </div>
     <!-- /Contact Result Modal -->
 
+    <!-- Scroll to top button -->
+    <button type="button" class="scroll-to-top" id="scrollTopBtn" aria-label="Scroll to top">
+      <i class="fa fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
     <script>
+      // ---- Dynamic current year (replaces deprecated document.write) ----
+      (function () {
+        var year = new Date().getFullYear();
+        document.querySelectorAll('.current-year').forEach(function (el) {
+          el.textContent = year;
+        });
+      })();
+
       // ---- Generic modal open/close helpers ----
+      var lastFocusedElement = null;
+
       function openModal(id) {
-        const modal = document.getElementById(id);
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        lastFocusedElement = document.activeElement;
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        var closeBtn = modal.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus();
       }
 
       function closeModal(id) {
-        const modal = document.getElementById(id);
+        var modal = document.getElementById(id);
+        if (!modal) return;
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        if (!document.querySelector('.modal-overlay.active')) {
+          document.body.style.overflow = '';
+        }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
       }
 
       document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
@@ -808,13 +897,193 @@
         }
       });
 
-      // ---- CV modal: load the PDF only the first time it's opened ----
+      // ---- CV modal: lazy-load PDF only when opened ----
       function openCvModal() {
-        const frame = document.getElementById('cv-frame');
-        if (!frame.src) frame.src = 'CV/Fahmid_Shafath_Tasin_CV.pdf';
+        var frame = document.getElementById('cv-frame');
+        if (frame && !frame.getAttribute('src')) {
+          frame.setAttribute('src', 'CV/Fahmid_Shafath_Tasin_CV.pdf');
+        }
         openModal('cv-modal');
       }
 
+      // ---- Project Details Modal (honest, NDA-safe case study view) ----
+      (function () {
+        var PROJECTS = {
+          erp: {
+            title: 'Enterprise ERP System',
+            category: 'ERP & Backend',
+            image: 'images/portfolio/erp-system.svg',
+            role: 'Software Developer',
+            overview: 'Ongoing development and maintenance of internal business ERP modules, ensuring reliable workflows, clean data handling, and practical reporting.',
+            highlights: [
+              'Developing and enhancing PHP & MySQL-based ERP features supporting daily operations.',
+              'Maintaining backend reliability through structured debugging, validation, and bug fixes.',
+              'Supporting user workflows with clean, responsive front-end interfaces.'
+            ],
+            stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
+            note: 'Proprietary enterprise software — visual shown is a concept preview; internal data, schemas, and screenshots are kept confidential.'
+          },
+          ecommerce: {
+            title: 'E-Commerce Web Platform',
+            category: 'Web & Full-Stack',
+            image: 'images/portfolio/ecommerce-platform.svg',
+            role: 'Full-Stack Web Developer',
+            overview: 'Web storefront architecture centered on clean product browsing, structured cart handling, and reliable order/checkout workflows.',
+            highlights: [
+              'Structured product catalog, category browsing, and responsive storefront layouts.',
+              'Backend API integration connecting dynamic frontend views with relational data storage.',
+              'Emphasis on maintainable MVC architecture and smooth cross-device usability.'
+            ],
+            stack: ['Laravel', 'React', 'PHP', 'MySQL', 'REST API', 'Bootstrap'],
+            note: 'Representative concept preview showcasing full-stack e-commerce engineering capabilities.'
+          },
+          portal: {
+            title: 'Corporate Web Portal',
+            category: 'Web & Full-Stack',
+            image: 'images/portfolio/corporate-portal.svg',
+            role: 'Junior Software Engineer',
+            overview: 'Full-stack business web applications developed using Ruby on Rails and PHP (Laravel) with emphasis on clean code and scalable features.',
+            highlights: [
+              'Built and maintained responsive web views across desktop, tablet, and mobile devices.',
+              'Implemented role-aware application workflows and third-party API integrations.',
+              'Collaborated on performance improvements and maintainable code standards.'
+            ],
+            stack: ['Ruby on Rails', 'PHP', 'Laravel', 'JavaScript', 'HTML5', 'CSS3'],
+            note: 'Representative concept preview aligned with commercial web development experience.'
+          },
+          'it-ops': {
+            title: 'IT & Network Operations',
+            category: 'IT Operations',
+            image: 'images/portfolio/it-infrastructure.svg',
+            role: 'IT Executive',
+            overview: 'End-to-end office IT support, network administration, and system maintenance backed by Cisco CCNA and Red Hat RHEL training.',
+            highlights: [
+              'Maintained dependable network connectivity, workstations, and system uptime.',
+              'Handled routine troubleshooting, backup routines, and operational security practices.',
+              'Supported smooth daily business operations with structured IT documentation.'
+            ],
+            stack: ['Cisco CCNA', 'RHEL / Linux', 'Networking', 'IT Support', 'Security'],
+            note: 'Operational work summarized at a high level to protect organizational network details.'
+          },
+          api: {
+            title: 'RESTful API & Data Services',
+            category: 'ERP & Backend',
+            image: 'images/portfolio/rest-api.svg',
+            role: 'Backend Developer',
+            overview: 'Structured REST API design and database management spanning both relational (MySQL, SQLite) and document (MongoDB) data stores.',
+            highlights: [
+              'Designed predictable HTTP endpoints with input validation and structured JSON responses.',
+              'Tested and documented API contracts thoroughly using Postman and Git workflows.',
+              'Worked with relational queries, schema hygiene, and cross-service integration.'
+            ],
+            stack: ['PHP', 'Laravel', 'REST API', 'MySQL', 'SQLite', 'MongoDB', 'Postman'],
+            note: 'Concept preview illustrating backend API and database integration architecture.'
+          },
+          docs: {
+            title: 'Documentation & Workflow Portal',
+            category: 'IT Operations & Web',
+            image: 'images/portfolio/documentation-portal.svg',
+            role: 'IT Executive / Developer',
+            overview: 'Organized documentation and workflow handling covering LC, billing statements, and banking coordination with clear tracking.',
+            highlights: [
+              'Streamlined tracking of LC documents, bills, and financial statements.',
+              'Maintained accurate, audit-friendly records for banking coordination.',
+              'Applied web tooling to reduce manual friction and improve clarity.'
+            ],
+            stack: ['PHP', 'JavaScript', 'Bootstrap', 'SQL', 'MS Office Suite'],
+            note: 'No client or banking figures are disclosed; visual shown is a concept preview.'
+          }
+        };
+
+        function openProjectModal(projectId) {
+          var project = PROJECTS[projectId];
+          var container = document.getElementById('project-modal-content');
+          if (!project || !container) return;
+
+          var highlightsHtml = project.highlights.map(function (item) {
+            return '<li>' + item + '</li>';
+          }).join('');
+
+          var tagsHtml = project.stack.map(function (tech) {
+            return '<span>' + tech + '</span>';
+          }).join('');
+
+          container.innerHTML =
+            '<div class="project-modal-hero">' +
+              '<img src="' + project.image + '" alt="' + project.title + ' preview">' +
+            '</div>' +
+            '<div class="project-modal-meta">' +
+              '<span class="project-modal-cat">' + project.category + '</span>' +
+              '<span class="project-modal-role"><i class="fa fa-user-o" aria-hidden="true"></i> ' + project.role + '</span>' +
+            '</div>' +
+            '<h3 class="project-modal-title" id="project-modal-title">' + project.title + '</h3>' +
+            '<p class="project-modal-overview">' + project.overview + '</p>' +
+            '<h4 class="project-modal-sub">Key Focus Areas</h4>' +
+            '<ul class="project-modal-list">' + highlightsHtml + '</ul>' +
+            '<h4 class="project-modal-sub">Technologies &amp; Skills</h4>' +
+            '<div class="project-modal-tags">' + tagsHtml + '</div>' +
+            '<p class="project-modal-nda"><i class="fa fa-lock" aria-hidden="true"></i> ' + project.note + '</p>';
+
+          openModal('project-modal');
+        }
+
+        document.querySelectorAll('.project-card[data-project-id]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openProjectModal(card.getAttribute('data-project-id'));
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProjectModal(card.getAttribute('data-project-id'));
+            }
+          });
+        });
+      })();
+
+      // ---- Copy email button ----
+      (function () {
+        var btn = document.getElementById('copyEmailBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var email = 'fahmid.dev@gmail.com';
+          var label = btn.querySelector('span');
+          var icon = btn.querySelector('i');
+
+          function showCopied() {
+            btn.classList.add('copied');
+            if (label) label.textContent = 'Copied!';
+            if (icon) icon.className = 'fa fa-check';
+            setTimeout(function () {
+              btn.classList.remove('copied');
+              if (label) label.textContent = 'Copy';
+              if (icon) icon.className = 'fa fa-clone';
+            }, 2200);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopied).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+
+          function fallbackCopy() {
+            var temp = document.createElement('textarea');
+            temp.value = email;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand('copy');
+              showCopied();
+            } catch (e) {}
+            document.body.removeChild(temp);
+          }
+        });
+      })();
+
+      // ---- Contact Form Submission (FormSubmit AJAX + mailto fallback) ----
       (function () {
         function escapeHtml(str) {
           var div = document.createElement('div');
@@ -822,40 +1091,93 @@
           return div.innerHTML;
         }
 
+        function showInlineError(msg) {
+          var box = document.getElementById('contact-messages');
+          if (!box) return;
+          box.innerHTML = '<div class="form-inline-alert error"><i class="fa fa-exclamation-circle" aria-hidden="true"></i> ' + escapeHtml(msg) + '</div>';
+        }
+
+        function clearInlineError() {
+          var box = document.getElementById('contact-messages');
+          if (box) box.innerHTML = '';
+        }
+
         window.sendEmail = async function (event) {
           event.preventDefault();
+          clearInlineError();
 
-          const nameEl = document.getElementById('form_name');
-          const emailEl = document.getElementById('form_email');
-          const messageEl = document.getElementById('form_message');
+          var nameEl = document.getElementById('form_name');
+          var emailEl = document.getElementById('form_email');
+          var messageEl = document.getElementById('form_message');
+          var submitBtn = document.getElementById('contact-submit-btn');
 
-          const name = nameEl.value.trim();
-          const email = emailEl.value.trim();
-          const message = messageEl.value.trim();
+          var name = nameEl.value.trim();
+          var email = emailEl.value.trim();
+          var message = messageEl.value.trim();
 
-          if (name.length < 3) {
-            alert('Please enter your full name.');
+          if (name.length < 2) {
+            showInlineError('Please enter your full name.');
+            nameEl.focus();
             return;
           }
 
-          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           if (!emailPattern.test(email)) {
-            alert('Please enter a valid email address.');
+            showInlineError('Please enter a valid email address.');
+            emailEl.focus();
             return;
           }
 
           if (message.length < 8) {
-            alert('Message must be at least 8 characters long.');
+            showInlineError('Message must be at least 8 characters long.');
+            messageEl.focus();
             return;
           }
 
+          var subject = encodeURIComponent('Portfolio Contact from ' + name);
+          var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
+          var mailtoHref = 'mailto:fahmid.dev@gmail.com?subject=' + subject + '&body=' + body;
+
+          function showEmailFallback(title, description) {
+            modalContent.innerHTML =
+              '<div class="modal-status">' +
+              '<i class="fa fa-envelope-o" style="color:var(--primary);" aria-hidden="true"></i>' +
+              '<h3>' + escapeHtml(title) + '</h3>' +
+              '<p>' + description + '</p>' +
+              '<div class="modal-actions" style="justify-content:center; margin-top:18px;">' +
+                '<a class="button button-primary" href="' + mailtoHref + '"><i class="fa fa-envelope" aria-hidden="true"></i> Open Email App</a>' +
+                '<button type="button" class="button" onclick="closeModal(\'contact-modal\')">Close</button>' +
+              '</div>' +
+              '</div>';
+          }
+
           var modalContent = document.getElementById('contact-modal-content');
+
+          // FormSubmit rejects/stalls on local file:// origins — fail fast with clear UX
+          if (window.location.protocol === 'file:') {
+            openModal('contact-modal');
+            showEmailFallback(
+              'Send via Email App',
+              'Direct form sending works once the site is live on <strong>fahmidtasin.github.io</strong> (FormSubmit requires HTTP/HTTPS). Click below to send your message directly to <a href="mailto:fahmid.dev@gmail.com" style="color:var(--primary);font-weight:600;">fahmid.dev@gmail.com</a>.'
+            );
+            return;
+          }
+
+          var originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> <span>Sending...</span>';
+          }
+
           modalContent.innerHTML =
             '<div class="modal-status sending"><div class="spinner"></div><p>Sending your message&hellip;</p></div>';
           openModal('contact-modal');
 
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+
           try {
-            var response = await fetch('https://formsubmit.co/ajax/fahmid.dev@gmail.com', {
+            var fetchOptions = {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -867,43 +1189,56 @@
                 message: message,
                 _subject: 'Portfolio Contact from ' + name
               })
-            });
+            };
+            if (controller) fetchOptions.signal = controller.signal;
 
-            var result = await response.json();
-            if (response.ok && (result.success === 'true' || result.success === true)) {
+            var response = await fetch('https://formsubmit.co/ajax/fahmid.dev@gmail.com', fetchOptions);
+            var rawText = await response.text();
+            var result = null;
+            try {
+              result = JSON.parse(rawText);
+            } catch (parseErr) {
+              result = null;
+            }
+
+            if (response.ok && result && (result.success === 'true' || result.success === true)) {
               modalContent.innerHTML =
                 '<div class="modal-status success">' +
-                '<i class="fa fa-check-circle" style="color:#22c55e;"></i>' +
+                '<i class="fa fa-check-circle" aria-hidden="true"></i>' +
                 '<h3>Message Sent Successfully!</h3>' +
                 '<p>Thank you, <strong>' + escapeHtml(name) + '</strong>! Your message has been sent directly to Fahmid. He will reply to <strong>' + escapeHtml(email) + '</strong> shortly.</p>' +
+                '<div class="modal-actions" style="justify-content:center; margin-top:18px;">' +
+                  '<button type="button" class="button button-primary" onclick="closeModal(\'contact-modal\')">Done</button>' +
+                '</div>' +
                 '</div>';
               document.getElementById('contact-form').reset();
+            } else if (result && typeof result.message === 'string' && result.message.toLowerCase().indexOf('activat') !== -1) {
+              showEmailFallback(
+                'Form Activation Needed',
+                'Please check <strong>fahmid.dev@gmail.com</strong> for the one-time FormSubmit activation link. Meanwhile, click below to send your message via email.'
+              );
             } else {
-              throw new Error('Fallback to mailto');
+              throw new Error('Submission service unavailable');
             }
           } catch (err) {
-            var subject = encodeURIComponent('Portfolio Contact from ' + name);
-            var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-            window.open('mailto:fahmid.dev@gmail.com?subject=' + subject + '&body=' + body, '_blank');
-
-            modalContent.innerHTML =
-              '<div class="modal-status success">' +
-              '<i class="fa fa-envelope-o" style="color:var(--primary);font-size:48px;"></i>' +
-              '<h3>Email Ready</h3>' +
-              '<p>Your email app was opened with the message. You can also write directly to <a href="mailto:fahmid.dev@gmail.com" style="color:var(--primary);font-weight:600;">fahmid.dev@gmail.com</a>.</p>' +
-              '</div>';
-            document.getElementById('contact-form').reset();
+            var isTimeout = err && err.name === 'AbortError';
+            showEmailFallback(
+              isTimeout ? 'Request Timed Out' : 'Could Not Send Directly',
+              (isTimeout
+                ? 'The mail service took too long to respond.'
+                : 'The mail service could not be reached right now (e.g., network/adblocker).') +
+              ' Your message is still saved — click below to send it directly to <a href="mailto:fahmid.dev@gmail.com" style="color:var(--primary);font-weight:600;">fahmid.dev@gmail.com</a>.'
+            );
+          } finally {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnHtml;
+            }
           }
         };
       })();
-    </script>
 
-    <!-- Scroll to top button -->
-    <button class="scroll-to-top" id="scrollTopBtn" aria-label="Scroll to top">
-      <i class="fa fa-chevron-up"></i>
-    </button>
-
-    <script>
       // ---- Profile Views Counter (Unique Session Tracking) ----
       (function () {
         var BASE_COUNT = 1420;
@@ -945,47 +1280,59 @@
           : 'https://countapi.mileshilliard.com/api/v1/get/fahmidtasin_github_io_visits';
 
         try {
-          fetch(endpoint)
+          var viewController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var viewTimeout = viewController ? setTimeout(function () { viewController.abort(); }, 6000) : null;
+          fetch(endpoint, viewController ? { signal: viewController.signal } : undefined)
             .then(function (res) { return res.json(); })
             .then(function (data) {
-              if (data && typeof data.value === 'number') {
-                var remoteTotal = BASE_COUNT + data.value;
-                var finalCount = Math.max(current, remoteTotal);
-                localStorage.setItem(STORAGE_KEY, finalCount);
-                renderCount(finalCount);
+              if (data && data.value !== undefined) {
+                var remoteVal = parseInt(data.value, 10);
+                if (!isNaN(remoteVal)) {
+                  var remoteTotal = BASE_COUNT + remoteVal;
+                  var finalCount = Math.max(current, remoteTotal);
+                  localStorage.setItem(STORAGE_KEY, finalCount);
+                  renderCount(finalCount);
+                }
               }
             })
             .catch(function () {
               // Gracefully continues with local count
+            })
+            .finally(function () {
+              if (viewTimeout) clearTimeout(viewTimeout);
             });
         } catch (e) {}
       })();
 
-      // Scroll-to-top button
+      // ---- Scroll-to-top button ----
       (function () {
         var btn = document.getElementById('scrollTopBtn');
         var wrapper = document.querySelector('.pt-wrapper');
-        if (wrapper && btn) {
-          wrapper.addEventListener('scroll', function () {
-            if (wrapper.scrollTop > 300) {
-              btn.classList.add('visible');
-            } else {
-              btn.classList.remove('visible');
-            }
-          });
-          btn.addEventListener('click', function () {
-            wrapper.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!wrapper || !btn) return;
+
+        function updateVisibility() {
+          if (wrapper.scrollTop > 260) {
+            btn.classList.add('visible');
+          } else {
+            btn.classList.remove('visible');
+          }
+        }
+
+        wrapper.addEventListener('scroll', updateVisibility, { passive: true });
+        if (window.jQuery) {
+          window.jQuery(document).on('pt:pagechange', function () {
+            btn.classList.remove('visible');
           });
         }
+        btn.addEventListener('click', function () {
+          wrapper.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       })();
 
-      // Fade-in-up animation on scroll (Intersection Observer)
+      // ---- Fade-in-up animation on scroll (Intersection Observer) ----
       (function () {
         var wrapper = document.querySelector('.pt-wrapper');
-        var elements = document.querySelectorAll('.service-block, .timeline-event, .skills-info, .contact-info-block, .blog-card, .download-cv-block');
-        elements.forEach(function (el) {
-          el.classList.add('fade-in-up');
-        });
+        var elements = document.querySelectorAll('.fade-in-up');
 
         function revealActivePageElements() {
           document.querySelectorAll('.pt-page-current .fade-in-up').forEach(function (el) {
@@ -1001,7 +1348,7 @@
                 observer.unobserve(entry.target);
               }
             });
-          }, { root: wrapper, threshold: 0.1 });
+          }, { root: wrapper, threshold: 0.08 });
 
           elements.forEach(function (el) {
             observer.observe(el);
@@ -1013,28 +1360,13 @@
         }
 
         revealActivePageElements();
+        if (window.jQuery) {
+          window.jQuery(document).on('pt:pagestart pt:pagechange', revealActivePageElements);
+        }
         window.addEventListener('hashchange', function () {
           setTimeout(revealActivePageElements, 250);
         });
-        document.querySelectorAll('.pt-trigger').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setTimeout(revealActivePageElements, 350);
-          });
-        });
-      })();
-
-      // Active nav highlight
-      (function () {
-        var navLinks = document.querySelectorAll('.site-main-menu li');
-        navLinks.forEach(function (li) {
-          li.querySelector('a').addEventListener('click', function () {
-            navLinks.forEach(function (l) { l.classList.remove('active'); });
-            li.classList.add('active');
-          });
-        });
-        if (navLinks.length > 0) navLinks[0].classList.add('active');
       })();
     </script>
-
   </body>
 </html>
