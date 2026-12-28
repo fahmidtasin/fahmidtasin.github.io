@@ -3368,6 +3368,27 @@ button.copy-chip.copied {
   color: #b91c1c;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
 /* Responsive Grids */
 @media only screen and (max-width: 1280px) {
   .highlights-grid,

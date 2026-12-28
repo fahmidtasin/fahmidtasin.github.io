@@ -28,7 +28,7 @@
     <!-- Preconnect & Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://formsubmit.co">
+    <link rel="preconnect" href="https://api.web3forms.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
 
     <!-- Styles -->
@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="css/animate.css">
     <link rel="stylesheet" href="css/pe-icon-7-stroke.css">
     <link rel="stylesheet" href="css/font-awesome.css">
-    <link rel="stylesheet" href="css/main.css?v=3.1" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v=3.2" type="text/css">
 
     <!-- Structured Data (SEO) -->
     <script type="application/ld+json">
@@ -745,25 +745,33 @@
                     <h3>Send a Message</h3>
                   </div>
                   <form id="contact-form" class="contact-form-card fade-in-up" onsubmit="sendEmail(event)" novalidate>
+                    <!-- Anti-spam honeypot fields (hidden from real users) -->
+                    <input type="checkbox" name="botcheck" id="form_botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="hp-field" aria-hidden="true">
+                      <label for="form_website">Website</label>
+                      <input type="text" name="website" id="form_website" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div class="messages" id="contact-messages" role="alert" aria-live="polite"></div>
                     <div class="controls">
                       <div class="form-group">
                         <label for="form_name" class="sr-only">Your Full Name</label>
-                        <input id="form_name" type="text" name="name" class="form-control" placeholder="Your Full Name" autocomplete="name" required>
+                        <input id="form_name" type="text" name="name" class="form-control" placeholder="Your Full Name" autocomplete="name" minlength="2" maxlength="100" required>
                         <div class="form-control-border"></div>
                         <i class="form-control-icon fa fa-user" aria-hidden="true"></i>
                       </div>
                       <div class="form-group">
                         <label for="form_email" class="sr-only">Your Email Address</label>
-                        <input id="form_email" type="email" name="email" class="form-control" placeholder="Your Email Address" autocomplete="email" required>
+                        <input id="form_email" type="email" name="email" class="form-control" placeholder="Your Email Address" autocomplete="email" maxlength="150" required>
                         <div class="form-control-border"></div>
                         <i class="form-control-icon fa fa-envelope" aria-hidden="true"></i>
                       </div>
                       <div class="form-group">
                         <label for="form_message" class="sr-only">Message</label>
-                        <textarea id="form_message" name="message" class="form-control" placeholder="Tell me about your project or opportunity..." rows="5" required></textarea>
+                        <textarea id="form_message" name="message" class="form-control" placeholder="Tell me about your project or opportunity..." rows="5" minlength="8" maxlength="2000" required></textarea>
                         <div class="form-control-border"></div>
                         <i class="form-control-icon fa fa-comment" aria-hidden="true"></i>
+                        <div class="char-counter" id="message-char-count">0 / 2000</div>
                       </div>
 
                       <button type="submit" id="contact-submit-btn" class="button button-primary btn-send">
@@ -1083,56 +1091,121 @@
         });
       })();
 
-      // ---- Contact Form Submission (FormSubmit AJAX + mailto fallback) ----
+      // ---- Contact Form Submission (Web3Forms ready + Anti-Spam + Fallback) ----
       (function () {
+        // Public Web3Forms form-routing key (safe for static GitHub Pages)
+        var WEB3FORMS_ACCESS_KEY = 'b20e4889-8e92-4179-919b-e7f90d2266bd';
+        var COOLDOWN_MS = 15000;
+        var LAST_SENT_KEY = 'fahmid_contact_last_sent';
+        var formLoadedAt = Date.now();
+
+        // Live character counter for message textarea
+        var messageInput = document.getElementById('form_message');
+        var charCounter = document.getElementById('message-char-count');
+        function updateCharCount() {
+          if (messageInput && charCounter) {
+            charCounter.textContent = messageInput.value.length + ' / 2000';
+          }
+        }
+        if (messageInput) {
+          messageInput.addEventListener('input', updateCharCount);
+        }
+
         function escapeHtml(str) {
           var div = document.createElement('div');
           div.textContent = str;
           return div.innerHTML;
         }
 
-        function showInlineError(msg) {
+        function showInlineError(msg, fieldEl) {
           var box = document.getElementById('contact-messages');
           if (!box) return;
           box.innerHTML = '<div class="form-inline-alert error"><i class="fa fa-exclamation-circle" aria-hidden="true"></i> ' + escapeHtml(msg) + '</div>';
+          if (fieldEl) {
+            fieldEl.setAttribute('aria-invalid', 'true');
+            fieldEl.focus();
+          }
         }
 
         function clearInlineError() {
           var box = document.getElementById('contact-messages');
           if (box) box.innerHTML = '';
+          ['form_name', 'form_email', 'form_message'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.removeAttribute('aria-invalid');
+          });
         }
 
         window.sendEmail = async function (event) {
           event.preventDefault();
           clearInlineError();
 
+          var formEl = document.getElementById('contact-form');
           var nameEl = document.getElementById('form_name');
           var emailEl = document.getElementById('form_email');
           var messageEl = document.getElementById('form_message');
+          var botCheckEl = document.getElementById('form_botcheck');
+          var websiteHpEl = document.getElementById('form_website');
           var submitBtn = document.getElementById('contact-submit-btn');
+          var modalContent = document.getElementById('contact-modal-content');
 
           var name = nameEl.value.trim();
           var email = emailEl.value.trim();
           var message = messageEl.value.trim();
 
+          // Silent anti-spam guard: honeypot fields or instant automated submit
+          var isBot =
+            (botCheckEl && botCheckEl.checked) ||
+            (websiteHpEl && websiteHpEl.value.trim() !== '') ||
+            (Date.now() - formLoadedAt < 1500);
+
+          if (isBot) {
+            modalContent.innerHTML =
+              '<div class="modal-status success">' +
+              '<i class="fa fa-check-circle" aria-hidden="true"></i>' +
+              '<h3>Message Sent Successfully!</h3>' +
+              '<p>Thank you for reaching out.</p>' +
+              '<div class="modal-actions" style="justify-content:center; margin-top:18px;">' +
+                '<button type="button" class="button button-primary" onclick="closeModal(\'contact-modal\')">Done</button>' +
+              '</div>' +
+              '</div>';
+            openModal('contact-modal');
+            if (formEl) formEl.reset();
+            updateCharCount();
+            return;
+          }
+
           if (name.length < 2) {
-            showInlineError('Please enter your full name.');
-            nameEl.focus();
+            showInlineError('Please enter your full name.', nameEl);
             return;
           }
 
           var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           if (!emailPattern.test(email)) {
-            showInlineError('Please enter a valid email address.');
-            emailEl.focus();
+            showInlineError('Please enter a valid email address.', emailEl);
             return;
           }
 
           if (message.length < 8) {
-            showInlineError('Message must be at least 8 characters long.');
-            messageEl.focus();
+            showInlineError('Message must be at least 8 characters long.', messageEl);
             return;
           }
+
+          if (message.length > 2000) {
+            showInlineError('Message must be 2000 characters or fewer.', messageEl);
+            return;
+          }
+
+          // Anti-spam cooldown (prevents rapid repeat submissions)
+          try {
+            var lastSent = parseInt(localStorage.getItem(LAST_SENT_KEY), 10) || 0;
+            var elapsed = Date.now() - lastSent;
+            if (elapsed < COOLDOWN_MS) {
+              var waitSec = Math.ceil((COOLDOWN_MS - elapsed) / 1000);
+              showInlineError('Please wait ' + waitSec + ' seconds before sending another message.');
+              return;
+            }
+          } catch (e) {}
 
           var subject = encodeURIComponent('Portfolio Contact from ' + name);
           var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
@@ -1151,14 +1224,31 @@
               '</div>';
           }
 
-          var modalContent = document.getElementById('contact-modal-content');
+          function showSuccess() {
+            try {
+              localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+            } catch (e) {}
+            modalContent.innerHTML =
+              '<div class="modal-status success">' +
+              '<i class="fa fa-check-circle" aria-hidden="true"></i>' +
+              '<h3>Message Sent Successfully!</h3>' +
+              '<p>Thank you, <strong>' + escapeHtml(name) + '</strong>! Your message has been sent directly to Fahmid. He will reply to <strong>' + escapeHtml(email) + '</strong> shortly.</p>' +
+              '<div class="modal-actions" style="justify-content:center; margin-top:18px;">' +
+                '<button type="button" class="button button-primary" onclick="closeModal(\'contact-modal\')">Done</button>' +
+              '</div>' +
+              '</div>';
+            if (formEl) formEl.reset();
+            updateCharCount();
+          }
+
+          var useWeb3Forms = WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY.trim().length > 0;
 
           // FormSubmit rejects/stalls on local file:// origins — fail fast with clear UX
-          if (window.location.protocol === 'file:') {
+          if (!useWeb3Forms && window.location.protocol === 'file:') {
             openModal('contact-modal');
             showEmailFallback(
               'Send via Email App',
-              'Direct form sending works once the site is live on <strong>fahmidtasin.github.io</strong> (FormSubmit requires HTTP/HTTPS). Click below to send your message directly to <a href="mailto:fahmid.dev@gmail.com" style="color:var(--primary);font-weight:600;">fahmid.dev@gmail.com</a>.'
+              'Direct form sending works once the site is live on <strong>fahmidtasin.github.io</strong> (FormSubmit requires HTTP/HTTPS), or after configuring a Web3Forms access key. Click below to email <a href="mailto:fahmid.dev@gmail.com" style="color:var(--primary);font-weight:600;">fahmid.dev@gmail.com</a> directly.'
             );
             return;
           }
@@ -1177,22 +1267,40 @@
           var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
 
           try {
+            var apiUrl = useWeb3Forms
+              ? 'https://api.web3forms.com/submit'
+              : 'https://formsubmit.co/ajax/fahmid.dev@gmail.com';
+
+            var payload = useWeb3Forms
+              ? {
+                  access_key: WEB3FORMS_ACCESS_KEY.trim(),
+                  subject: 'Portfolio Contact from ' + name,
+                  from_name: 'Fahmid Portfolio Contact',
+                  name: name,
+                  email: email,
+                  replyto: email,
+                  message: message,
+                  botcheck: false
+                }
+              : {
+                  name: name,
+                  email: email,
+                  message: message,
+                  _subject: 'Portfolio Contact from ' + name,
+                  _honey: ''
+                };
+
             var fetchOptions = {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
               },
-              body: JSON.stringify({
-                name: name,
-                email: email,
-                message: message,
-                _subject: 'Portfolio Contact from ' + name
-              })
+              body: JSON.stringify(payload)
             };
             if (controller) fetchOptions.signal = controller.signal;
 
-            var response = await fetch('https://formsubmit.co/ajax/fahmid.dev@gmail.com', fetchOptions);
+            var response = await fetch(apiUrl, fetchOptions);
             var rawText = await response.text();
             var result = null;
             try {
@@ -1201,18 +1309,9 @@
               result = null;
             }
 
-            if (response.ok && result && (result.success === 'true' || result.success === true)) {
-              modalContent.innerHTML =
-                '<div class="modal-status success">' +
-                '<i class="fa fa-check-circle" aria-hidden="true"></i>' +
-                '<h3>Message Sent Successfully!</h3>' +
-                '<p>Thank you, <strong>' + escapeHtml(name) + '</strong>! Your message has been sent directly to Fahmid. He will reply to <strong>' + escapeHtml(email) + '</strong> shortly.</p>' +
-                '<div class="modal-actions" style="justify-content:center; margin-top:18px;">' +
-                  '<button type="button" class="button button-primary" onclick="closeModal(\'contact-modal\')">Done</button>' +
-                '</div>' +
-                '</div>';
-              document.getElementById('contact-form').reset();
-            } else if (result && typeof result.message === 'string' && result.message.toLowerCase().indexOf('activat') !== -1) {
+            if (response.ok && result && (result.success === true || result.success === 'true')) {
+              showSuccess();
+            } else if (!useWeb3Forms && result && typeof result.message === 'string' && result.message.toLowerCase().indexOf('activat') !== -1) {
               showEmailFallback(
                 'Form Activation Needed',
                 'Please check <strong>fahmid.dev@gmail.com</strong> for the one-time FormSubmit activation link. Meanwhile, click below to send your message via email.'
