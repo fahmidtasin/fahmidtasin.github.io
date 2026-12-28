@@ -2474,14 +2474,21 @@ button.modal-close:focus,
   padding: 10px 0;
 }
 
-.modal-status i {
+.modal-status > i {
   font-size: 50px;
   margin-bottom: 15px;
   display: block;
 }
 
-.modal-status.success i { color: #22c55e; }
-.modal-status.error i { color: var(--danger); }
+.modal-status .button i {
+  font-size: 1em;
+  margin-bottom: 0;
+  display: inline-block;
+  color: inherit;
+}
+
+.modal-status.success > i { color: #22c55e; }
+.modal-status.error > i { color: var(--danger); }
 
 .modal-status.sending .spinner {
   width: 40px;
